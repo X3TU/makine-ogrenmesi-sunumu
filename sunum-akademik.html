@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Makine Öğrenmesi: 1950'den 2026'ya — Klasik Akademik Sunum</title>
+<style>
+  :root {
+    --bg: #f4ede0;
+    --bg-paper: #faf6ee;
+    --bg-recessed: #ebe2d2;
+    --border: #d5c8b2;
+    --border-strong: #bfb095;
+    --text: #221d17;
+    --text-muted: #5b5144;
+    --text-dim: #7c7060;
+    --s1: #1e3a5f;
+    --s2: #235c45;
+    --s3: #6e2c4b;
+    --s4: #9a3f1d;
+    --s4-alt: #a32a36;
+    --accent: var(--s1);
+    --radius: 10px;
+    --shadow: 0 4px 18px rgba(45, 34, 18, 0.06);
+    --serif: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+    --sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Warm subtle paper texture backdrop (zero neon) */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255, 252, 245, 0.75), transparent 65%),
+      linear-gradient(180deg, #f6efe2 0%, #efe6d5 100%);
+  }
+
+  /* Progress bar */
+  .progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #e2d7c3;
+    z-index: 50;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.35s cubic-bezier(.4,0,.2,1), background 0.35s ease;
+  }
+
+  /* Top navigation bar */
+  .topbar {
+    position: fixed;
+    top: 4px;
+    left: 0;
+    right: 0;
+    height: 58px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(244, 237, 224, 0.94);
+    border-bottom: 1px solid var(--border);
+    z-index: 40;
+  }
+
+  .speaker-tabs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .speaker-tab {
+    border: 1px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--text-muted);
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .speaker-tab .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tab-color);
+  }
+  .speaker-tab:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: #fffdf8;
+  }
+  .speaker-tab.active {
+    color: #faf6ee;
+    background: var(--tab-color);
+    border-color: var(--tab-color);
+  }
+  .speaker-tab.active .dot {
+    background: #faf6ee;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .slide-counter {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 4px 11px;
+    border-radius: 6px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .icon-btn:hover, .icon-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf6ee;
+  }
+
+  /* Main Stage */
+  .stage {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: calc(100vh - 118px);
+    margin-top: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 38px;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1180px;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 8px 6px;
+    animation: slideIn 0.28s ease;
+  }
+  .slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Academic Typography */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .eyebrow .pill {
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent) 11%, #faf6ee);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.4vw, 54px);
+    line-height: 1.14;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #1a1510;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(27px, 3.1vw, 39px);
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #1a1510;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1f1913;
+  }
+  .subtitle {
+    font-size: clamp(16.5px, 1.55vw, 20.5px);
+    color: var(--text-muted);
+    line-height: 1.52;
+    max-width: 920px;
+    margin-bottom: 20px;
+  }
+  p, li {
+    font-size: 16.5px;
+    line-height: 1.58;
+    color: #362f26;
+  }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 7px; }
+  strong { color: #19140f; }
+  code {
+    background: var(--bg-recessed);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.92em;
+    color: var(--accent);
+  }
+  .hl {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .grid-60-40 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: center; }
+
+  .card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .card-accent {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-left: 4px solid var(--accent);
+    background: #fcf9f2;
+  }
+  .card-sm {
+    padding: 15px 17px;
+    border-radius: 8px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent) 11%, #f4ede0);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    margin-bottom: 9px;
+    letter-spacing: 0.02em;
+  }
+
+  .analogy-box {
+    margin-top: 14px;
+    padding: 13px 17px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    background: #efe7d8;
+    font-size: 15.5px;
+    color: #2c251d;
+  }
+
+  .handoff-box {
+    margin-top: 16px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--border));
+    background: #faf6ee;
+    font-size: 15px;
+    color: #2c251d;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .tl-item {
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 13px 11px;
+    box-shadow: var(--shadow);
+  }
+  .tl-year {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .tl-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1510;
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 12.8px;
+    color: var(--text-muted);
+    line-height: 1.42;
+  }
+
+  /* Flow boxes */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+  }
+  .flow-node {
+    padding: 10px 14px;
+    border-radius: 7px;
+    background: #f2eadb;
+    border: 1px solid var(--border-strong);
+    font-weight: 700;
+    font-size: 14.5px;
+    color: #1f1913;
+    text-align: center;
+  }
+  .flow-node.highlight {
+    background: color-mix(in srgb, var(--accent) 12%, #faf6ee);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  /* Interactive Controls */
+  .seg-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-paper);
+    color: var(--text-muted);
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .seg-btn:hover { color: var(--text); border-color: var(--accent); }
+  .seg-btn.active {
+    background: var(--accent);
+    color: #faf6ee;
+    border-color: var(--accent);
+  }
+
+  /* Simulator nodes (Slide 28) */
+  .sim-pipeline {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin: 12px 0 16px;
+  }
+  .sim-step {
+    padding: 13px 10px;
+    border-radius: 8px;
+    background: var(--bg-paper);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+  }
+  .sim-step:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .sim-step.active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 11%, #fffdf8);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 16%, transparent);
+    transform: translateY(-2px);
+  }
+  .sim-num {
+    font-family: ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .sim-label {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1510;
+  }
+  .sim-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* Bottom bar */
+  .bottombar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(244, 237, 224, 0.96);
+    border-top: 1px solid var(--border);
+    z-index: 40;
+  }
+  .nav-group { display: flex; gap: 10px; align-items: center; }
+  .nav-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-paper);
+    color: var(--text);
+    padding: 7px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover:not(:disabled) {
+    background: var(--accent);
+    color: #faf6ee;
+    border-color: var(--accent);
+  }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .shortcuts-hint { font-size: 12.5px; color: var(--text-dim); }
+  kbd {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-strong);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--text);
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed;
+    left: 24px;
+    right: 24px;
+    bottom: 64px;
+    max-width: 1120px;
+    margin: 0 auto;
+    background: #fcf8ef;
+    border: 1.5px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px 22px;
+    box-shadow: 0 18px 45px rgba(38, 28, 14, 0.18);
+    z-index: 45;
+    display: none;
+  }
+  .notes-drawer.open { display: block; animation: slideIn 0.2s ease; }
+  .notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .notes-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .notes-body {
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: #2b241c;
+  }
+
+  /* Grid Overview Modal */
+  .grid-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(244, 237, 224, 0.97);
+    z-index: 60;
+    display: none;
+    flex-direction: column;
+    padding: 28px 36px;
+    overflow-y: auto;
+  }
+  .grid-modal.open { display: flex; }
+  .grid-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .overview-group { margin-bottom: 22px; }
+  .overview-group-title {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .overview-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 11px;
+  }
+  .ov-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .ov-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .ov-card.current {
+    border: 2px solid var(--accent);
+    background: #fffdf8;
+  }
+  .ov-num { font-family: ui-monospace, monospace; font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
+  .ov-title { font-family: var(--serif); font-size: 14px; font-weight: 700; color: #1a1510; }
+
+  svg text { font-family: var(--sans); }
+
+  /* Animated academic SVG diagrams */
+  .flow-line {
+    stroke-dasharray: 7 5;
+    animation: dashFlow 1.2s linear infinite;
+  }
+  .flow-line-slow {
+    stroke-dasharray: 6 6;
+    animation: dashFlow 2.2s linear infinite;
+  }
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -24; }
+  }
+  .diag-box {
+    transition: all 0.25s ease;
+  }
+  .diag-box.lit rect {
+    stroke-width: 3 !important;
+    filter: drop-shadow(0 3px 8px rgba(154, 63, 29, 0.25));
+  }
+  .mini-trace {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px;
+    background: #ebe2d2;
+    border: 1px solid #d5c8b2;
+    color: #221d17;
+    padding: 9px 14px;
+    border-radius: 7px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) {
+    .grid-2, .grid-3, .grid-4, .grid-60-40, .timeline, .sim-pipeline { grid-template-columns: 1fr; }
+    .speaker-tab span.tab-text { display: none; }
+    .shortcuts-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<header class="topbar">
+  <div class="speaker-tabs" id="speakerTabs">
+    <button class="speaker-tab" data-speaker="1" style="--tab-color: var(--s1)" onclick="jumpToSpeaker(1)">
+      <span class="dot"></span><span class="tab-text">1. Ertu — Tarihçe &amp; Veri</span>
+    </button>
+    <button class="speaker-tab" data-speaker="2" style="--tab-color: var(--s2)" onclick="jumpToSpeaker(2)">
+      <span class="dot"></span><span class="tab-text">2. Yasemin — Öğrenme Türleri</span>
+    </button>
+    <button class="speaker-tab" data-speaker="3" style="--tab-color: var(--s3)" onclick="jumpToSpeaker(3)">
+      <span class="dot"></span><span class="tab-text">3. Neslihan — Derin Öğrenme &amp; LLM</span>
+    </button>
+    <button class="speaker-tab" data-speaker="4" style="--tab-color: var(--s4)" onclick="jumpToSpeaker(4)">
+      <span class="dot"></span><span class="tab-text">4. Ertu — Modern AI Sistemleri</span>
+    </button>
+  </div>
+  <div class="top-actions">
+    <span class="slide-counter" id="slideCounter">1 / 31</span>
+    <button class="icon-btn" id="notesBtn" onclick="toggleNotes()">Notlar (N)</button>
+    <button class="icon-btn" onclick="toggleGrid()">Izgara (G)</button>
+    <button class="icon-btn" onclick="toggleFullscreen()">Tam Ekran (F)</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+
+  <!-- ==================== BÖLÜM 1: ERTU (SLAYT 1-8) ==================== -->
+
+  <!-- SLIDE 1 -->
+  <section class="slide" data-speaker="1" data-title="Makine Öğrenmesi: 1950'den 2026'ya"
+    data-notes="Merhaba arkadaşlar! Bugün Veri Bilimi ve Analitiği 1. sınıf olarak Makine Öğrenmesi'ni 4 bölümde ele alacağız. Önce ben (Ertu) işin tarihçesi, devrimi başlatan 2012 AlexNet ve 2017 Attention kırılmaları ve veri temeliyle başlıyorum. Ardından Yasemin makinelerin nasıl öğrendiğini anlatacak, Neslihan Derin Öğrenme ve LLM'lere geçecek, finalde de tekrar ben sahneye çıkıp 2026'da bugün sektörde nelerin döndüğünü (RAG, Agent, Jev, Harness, Evals) anlatacağım.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 1</span> <span>Veri Bilimi ve Analitiği — 15 Aralık</span></div>
+    <h1>Makine Öğrenmesi:<br><span class="hl">1950'den 2026'ya</span> Büyük Yolculuk</h1>
+    <p class="subtitle">Makineler kuralları ezberlemekten nasıl oldu da kendi başına öğrenen, karar veren ve araç kullanan sistemlere dönüştü?</p>
+    <div class="grid-4">
+      <div class="card card-sm" style="border-top:3px solid var(--s1)">
+        <div class="badge" style="color:var(--s1);background:rgba(30,58,95,0.11)">Bölüm 1 • Ertu</div>
+        <h3>Tarihçe, Devrimler &amp; Veri</h3>
+        <p style="font-size:14.5px">Turing, Cahit Arf, AlexNet (CNN), Attention (2017) ve verinin gücü.</p>
+      </div>
+      <div class="card card-sm" style="border-top:3px solid var(--s2)">
+        <div class="badge" style="color:var(--s2);background:rgba(35,92,69,0.11)">Bölüm 2 • Yasemin</div>
+        <h3>Öğrenme Türleri</h3>
+        <p style="font-size:14.5px">Denetimli, Denetimsiz, Pekiştirmeli öğrenme &amp; ezberleme.</p>
+      </div>
+      <div class="card card-sm" style="border-top:3px solid var(--s3)">
+        <div class="badge" style="color:var(--s3);background:rgba(110,44,75,0.10)">Bölüm 3 • Neslihan</div>
+        <h3>Derin Öğrenme &amp; LLM</h3>
+        <p style="font-size:14.5px">Sinir ağları, Transformer, ChatGPT'nin çalışma mantığı ve sınırları.</p>
+      </div>
+      <div class="card card-sm" style="border-top:3px solid var(--s4)">
+        <div class="badge" style="color:var(--s4);background:rgba(154,63,29,0.10)">Bölüm 4 • Ertu</div>
+        <h3>Modern AI Sistemleri</h3>
+        <p style="font-size:14.5px">RAG, Fine-Tuning, Pipeline, Agent, Jev, Harness &amp; Evals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" data-speaker="1" data-title="Makine Düşünebilir mi? Turing & Cahit Arf"
+    data-notes="İşin kökeni 1950'lere gidiyor. İngiliz matematikçi Alan Turing, II. Dünya Savaşı'nda Enigma şifresini kırarak modern bilgisayarın temelini atan isim. 1950'deki meşhur makalesinde 'Makineler düşünebilir mi?' diye sordu ve 'Taklit Oyunu' yani Turing Testi'ni önerdi — üstelik çocuk beyni gibi deneyimle öğrenebilen makine fikrini ortaya attı. Bizden de çok gurur verici bir isim var: Cebimizdeki 10 TL'nin arkasında resmi ve Arf Değişmezi formülü olan Ord. Prof. Dr. Cahit Arf! 1959'da Erzurum Atatürk Üniversitesi'nde 'Makine Düşünebilir mi ve Nasıl Düşünebilir?' konferansını verdi. Çalar saat, kümes hesabı ve miras paylaşım devresi gibi günlük örneklerle makinelerin mantıksal eleme gücünü anlattı; makinelerin hesapta insanı geçeceğini ama estetik yargı, sezgi ve inisiyatifin insanı ayıran asıl fark olduğunu yıllar öncesinden söyledi.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 1</span> <span>Tarihsel Başlangıç</span></div>
+    <h2>Her Şeyi Başlatan Soru: <span class="hl">Makine Düşünebilir mi?</span></h2>
+    <p class="subtitle">Yapay zeka ve makine öğrenmesi, 1950'lerde iki büyük matematikçinin sorduğu felsefi ve bilimsel soruyla doğdu.</p>
+    <div class="grid-2">
+      <div class="card card-accent">
+        <div class="badge">1912–1954 • İngiltere (1950 Makalesi)</div>
+        <h3>Alan Turing — Bilgisayarın Babası &amp; Turing Testi</h3>
+        <ul style="margin-top:6px">
+          <li><strong>Enigma &amp; Bletchley Park:</strong> II. Dünya Savaşı'nda Alman şifrelerini kırarak modern bilgisayar biliminin temellerini attı.</li>
+          <li><strong>1950 Makalesi:</strong> <em>"Computing Machinery and Intelligence"</em> ile <strong>Taklit Oyunu (Turing Testi)</strong> kavramını ortaya koydu: Bir insan, karşısındakinin makine mi insan mı olduğunu ayırt edemezse makine düşünüyor sayılır mı?</li>
+          <li><strong>Öğrenen Makine Vizyonu:</strong> Tüm kuralları baştan kodlamak yerine, bir <em>çocuk beyni</em> gibi deneyimle eğitilen makine fikrini önerdi.</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <div class="badge">1910–1997 • Türkiye (10 TL'nin Arkasındaki İsim!)</div>
+        <h3>Ord. Prof. Dr. Cahit Arf — 1959 Konferansı</h3>
+        <ul style="margin-top:6px">
+          <li><strong>10 TL Banknot:</strong> Cebimizdeki 10 TL'nin arkasında portresi ve dünya matematiğine kazandırdığı <strong>Arf Değişmezi</strong> yer alır.</li>
+          <li><strong>1959 Erzurum Konferansı:</strong> Atatürk Üniversitesi'nde <em>"Makine Düşünebilir mi ve Nasıl Düşünebilir?"</em> konuşmasını yaptı (Türkiye'de AI'ın öncü metni).</li>
+          <li><strong>Somut Örnekler:</strong> Çalar saat, tavuk-tavşan hesabı ve miras paylaşım elektrik devresiyle <strong>girdi → mantık → çıktı</strong> mekanizmasını halka anlattı.</li>
+          <li><strong>İnsan vs. Makine:</strong> Makineler hesap ve mantıkta insanı geçebilir; ancak <strong>estetik yargı, sezgi ve inisiyatif</strong> insan zihnini ayırır.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" data-speaker="1" data-title="1950'den 2026'ya Kısa Kronoloji"
+    data-notes="Peki o günden bugüne nasıl geldik? 1956'da Dartmouth konferansında 'Yapay Zeka' adı kondu. 70'ler ve 80'lerde donanım ve veri yetersizliğinden 'Yapay Zeka Kışları' yaşandı. 90'larda klasik makine öğrenmesi güçlendi. Ama asıl büyük sıçramayı yapan İKİ kırılma anı var: 2012 AlexNet ve 2017 Attention/Transformer! Şimdi hemen bu iki kırılmaya yakından bakalım.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 1</span> <span>Zaman Çizelgesi</span></div>
+    <h2>76 Yıllık Evrim: <span class="hl">1950 → 2026</span></h2>
+    <p class="subtitle">Teoriden laboratuvara, laboratuvardan bugün cebimizdeki ve iş dünyasındaki sistemlere:</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1950–59</div>
+        <div class="tl-title">Fikrin Doğuşu</div>
+        <div class="tl-desc">Turing Testi (1950), Dartmouth Konferansı (1956), Cahit Arf (1959).</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1970–80'ler</div>
+        <div class="tl-title">AI Kışları</div>
+        <div class="tl-desc">Beklentiler yüksek, işlem gücü ve veri yetersiz. Kural tabanlı sistemler tıkanır.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1990–2000'ler</div>
+        <div class="tl-title">Klasik ML</div>
+        <div class="tl-desc">İstatistiksel öğrenme, spam filtreleri, karar ağaçları, öneri sistemleri.</div>
+      </div>
+      <div class="tl-item" style="border-top-color: var(--s1); background:#fffdf8;">
+        <div class="tl-year">2012 ★</div>
+        <div class="tl-title">AlexNet (CNN)</div>
+        <div class="tl-desc">GPU + Büyük Veri ile Derin Öğrenme devrimini başlatan kırılma!</div>
+      </div>
+      <div class="tl-item" style="border-top-color: var(--s3); background:#fffdf8;">
+        <div class="tl-year" style="color:var(--s3)">2017 ★</div>
+        <div class="tl-title">Transformer</div>
+        <div class="tl-desc">"Attention Is All You Need" makalesi modern dil modellerini doğurur.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2022–24</div>
+        <div class="tl-title">LLM Çağı</div>
+        <div class="tl-desc">ChatGPT, Claude, Gemini ile üretken yapay zeka herkesin hayatına girer.</div>
+      </div>
+      <div class="tl-item" style="border-top-color: var(--s4);">
+        <div class="tl-year" style="color:var(--s4)">2025–26</div>
+        <div class="tl-title">Sistem &amp; Ajanlar</div>
+        <div class="tl-desc">RAG, Ajanlar, Harness ve Jev gibi hızlı karar modelleri (Bölüm 4!).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 (NEW: AlexNet & CNN) -->
+  <section class="slide" data-speaker="1" data-title="2012 Kırılması: AlexNet ve CNN (Evrişimsel Sinir Ağı)"
+    data-notes="Yapay zekada 'Big Bang' anı denilen olay 2012'de yaşandı: AlexNet! Her yıl yapılan ImageNet yarışmasında 1,2 milyon fotoğrafı 1000 kategoriye ayırmaya çalışıyorlardı. Klasik yöntemlerin hata oranı %26 civarında takılıp kalmıştı. Alex Krizhevsky, Ilya Sutskever ve Geoffrey Hinton, 2 adet oyun ekran kartı (GPU) üzerinde derin bir Evrişimsel Sinir Ağı (CNN) eğitti ve hata oranını bir anda %15,3'e düşürdü! Peki bu CNN (Evrişimsel Sinir Ağı) nedir? Fotoğrafın tamamına körlemesine bakmak yerine, küçük bir büyüteç/filtre (kernel) gibi piksellerin üzerinde kayar: İlk katmanda kenarları ve çizgileri, orta katmanda doku ve parçaları, son katmanda ise nesnenin bütününü tanır. O gün bütün dünya 'Demek ki büyük veri + GPU + derin sinir ağı çalışıyor!' dedi ve modern yapay zeka yarışı başladı.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 1</span> <span>1. Büyük Kırılma (2012)</span></div>
+    <h2>Devrimi Başlatan An: <span class="hl">AlexNet &amp; CNN Mimarisi</span></h2>
+    <p class="subtitle">2012 ImageNet yarışmasında <strong>AlexNet</strong>, derin sinir ağlarının ve GPU'ların çağını resmen başlattı.</p>
+    <div class="grid-2">
+      <div class="card card-accent">
+        <div class="badge">2012 • ImageNet "Big Bang" Anı</div>
+        <h3>AlexNet Neden Oyunu Değiştirdi?</h3>
+        <ul>
+          <li><strong>Ekip:</strong> Alex Krizhevsky, Ilya Sutskever (sonradan OpenAI kurucu ortağı) ve Geoffrey Hinton (2024 Nobel Fizik Ödülü).</li>
+          <li><strong>Devasa Sıçrama:</strong> 1,2 milyon fotoğraflık yarışmada hata oranı <strong>%26'dan %15,3'e</strong> düştü — rakiplere 10 puandan fazla fark!</li>
+          <li><strong>Gizli Silah (GPU):</strong> İşlemci (CPU) yerine oyunlar için üretilen <strong>2 adet NVIDIA GPU</strong> üzerinde paralel hesaplama yaparak derin ağları eğitilebilir hale getirdiler.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">CNN — Evrişimsel Sinir Ağı Nedir?</div>
+        <h3>Görüntüyü Büyüteçle Tarayan Mimari</h3>
+        <p style="margin-bottom:10px"><strong>Convolutional Neural Network (CNN)</strong>, bir görüntünün üzerinde küçük matematiksel <strong>filtreler (kernel)</strong> gezdirerek yerel desenleri katman katman çıkarır:</p>
+        <div class="flow-row" style="margin:8px 0">
+          <div class="flow-node" style="font-size:13px">Piksel Matrisi</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node" style="font-size:13px">Filtre (Evrişim)<br><span style="font-size:11px;color:var(--text-muted)">Kenar &amp; Çizgi</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node" style="font-size:13px">Özetleme (Pooling)<br><span style="font-size:11px;color:var(--text-muted)">Doku &amp; Parça</span></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node highlight" style="font-size:13px">Nesne Tanıma</div>
+        </div>
+        <div class="analogy-box" style="margin-top:10px;padding:10px 14px;font-size:14.5px">
+          <strong>Önemi:</strong> İnsan eliyle özellik yazma devrini bitirdi; makine <em>neye bakacağını</em> kendi öğrendi!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 (NEW: Attention Is All You Need - 2017) -->
+  <section class="slide" data-speaker="1" data-title='2017 Kırılması: "Attention Is All You Need"'
+    data-notes="Görüntüde 2012 AlexNet neyse, dilde ve bugünkü ChatGPT/Claude/Gemini devriminde 2017'deki 'Attention Is All You Need' makalesi odur! Google araştırmacıları (Ashish Vaswani ve ekibi) bu makaleyle Transformer mimarisini duyurdu. Öncesinde dil modelleri (RNN/LSTM) bir cümleyi tıpkı bizim gibi soldan sağa kelime kelime, sırayla okuyordu. Bu iki büyük sorun yaratıyordu: 1) Uzun cümlede başı unutuyorlardı. 2) Sırayla okudukları için GPU'larda paralel hızlanamıyorlardı. Bu makale 'Sırayla okumayı bırakın, tek ihtiyacınız olan Dikkat (Self-Attention)!' dedi. Cümledeki tüm kelimelere aynı anda bakıp hangisinin hangisiyle ilişkili olduğunu paralel hesapladı. İşte GPT'nin sonundaki 'T' harfi bile bu Transformer'dan gelir!">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 1</span> <span>2. Büyük Kırılma (2017)</span></div>
+    <h2>2017 Kırılması: <span class="hl">"Attention Is All You Need"</span></h2>
+    <p class="subtitle">Google araştırmacılarının (Vaswani vd.) yayımladığı bu tek makale, bugün kullandığımız <strong>tüm büyük dil modellerinin</strong> temelini attı.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="badge">2017 Öncesi • Eski Yöntem (RNN / LSTM)</div>
+        <h3>Kelime Kelime Sırayla Okuma Sorunu</h3>
+        <ul>
+          <li>Metni soldan sağa <strong>tek tek</strong> işliyordu; 5. kelimeyi okumadan 6. kelimeye geçemiyordu.</li>
+          <li><strong>Unutma Problemi:</strong> Uzun paragraflarda cümlenin sonuna gelince başındaki bağlam siliniyordu.</li>
+          <li><strong>Ölçeklenememe:</strong> Sıralı yapısı yüzünden modern GPU'ların paralel gücünden tam yararlanamıyordu.</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <div class="badge">2017 Devrimi • Transformer &amp; Self-Attention</div>
+        <h3>Tüm Kelimelere Aynı Anda "Dikkat"</h3>
+        <ul>
+          <li><strong>Paralel İşleme:</strong> Sırayla okuma (recurrence) tamamen kaldırıldı; cümledeki tüm kelimeler <strong>aynı anda</strong> işlenir.</li>
+          <li><strong>Self-Attention (Öz-Dikkat):</strong> Her kelime, cümledeki diğer tüm kelimelere ne kadar "dikkat etmesi" gerektiğini puanlar.</li>
+          <li><strong>Sonuç:</strong> GPU kümelerinde dev veriyle eğitilebilme → <strong>GPT</strong> (Generative Pre-trained <em>Transformer</em>), BERT, Claude ve Gemini doğdu!</li>
+        </ul>
+      </div>
+    </div>
+    <div class="analogy-box">
+      <strong>Özet Köprü:</strong> <strong>2012 AlexNet</strong> <em>"GPU + Derin Öğrenme"</em> çağını açtı; <strong>2017 Transformer</strong> ise bunu insan diline ve üretken yapay zekaya taşıdı.
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" data-speaker="1" data-title="Klasik Programlama vs. Makine Öğrenmesi"
+    data-notes="Peki Makine Öğrenmesi tam olarak nedir? Klasik programlamada biz bilgisayara bütün kuralları (if/else) elimizle yazarız. Mesela 'e-postada bedava para yazıyorsa spam say' deriz. Ama spamcılar kelimeyi değiştirince kural patlar. Makine Öğrenmesi'nde ise kuralları biz yazmayız: Bilgisayara binlerce örnek veri ve doğru sonuçları veririz, kuralları (yani Modeli) bilgisayar kendi keşfeder! Sağdaki şemada da kavramların iç içe ilişkisini görüyorsunuz.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 1</span> <span>Temel Paradigma</span></div>
+    <h2>Klasik Programlama vs. <span class="hl">Makine Öğrenmesi</span></h2>
+    <div class="grid-60-40">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card">
+          <div class="badge">Geleneksel Yazılım</div>
+          <div class="flow-row">
+            <div class="flow-node">Kurallar (Kod)</div>
+            <span class="flow-arrow">+</span>
+            <div class="flow-node">Veri</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node highlight">Sonuçlar</div>
+          </div>
+          <p style="font-size:15px">Her ihtimali insan tek tek <code>if / else</code> ile kodlar. Yüz tanıma veya dil anlama gibi işlerde imkansızdır.</p>
+        </div>
+        <div class="card card-accent">
+          <div class="badge">Makine Öğrenmesi (ML)</div>
+          <div class="flow-row">
+            <div class="flow-node">Veri</div>
+            <span class="flow-arrow">+</span>
+            <div class="flow-node">Örnek Sonuçlar</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node highlight">Kurallar (Model)</div>
+          </div>
+          <p style="font-size:15px">Makine, geçmiş verilerdeki gizli örüntüleri kendi çıkarır ve yeni verilerde tahmin yapar.</p>
+        </div>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 320 270" width="100%" style="max-width:320px">
+          <circle cx="160" cy="135" r="122" fill="rgba(30,58,95,0.08)" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="160" y="38" text-anchor="middle" fill="#1e3a5f" font-size="14" font-weight="700">Yapay Zeka (AI)</text>
+          <circle cx="160" cy="152" r="90" fill="rgba(35,92,69,0.09)" stroke="#235c45" stroke-width="2"/>
+          <text x="160" y="88" text-anchor="middle" fill="#235c45" font-size="14" font-weight="700">Makine Öğrenmesi (ML)</text>
+          <circle cx="160" cy="170" r="56" fill="rgba(110,44,75,0.12)" stroke="#6e2c4b" stroke-width="2"/>
+          <text x="160" y="148" text-anchor="middle" fill="#6e2c4b" font-size="13" font-weight="700">Derin Öğrenme</text>
+          <circle cx="160" cy="188" r="28" fill="rgba(154,63,29,0.15)" stroke="#9a3f1d" stroke-width="2"/>
+          <text x="160" y="192" text-anchor="middle" fill="#9a3f1d" font-size="12" font-weight="800">LLM</text>
+        </svg>
+        <p style="font-size:14px;color:var(--text-muted)">Matruşka gibi iç içe kavramlar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide" data-speaker="1" data-title="Veri: İşin Yakıtı (Veri Bilimi 101)"
+    data-notes="Biz Veri Bilimi ve Analitiği öğrencisiyiz; bu slayt aslında bizim bölümün kalbi. Dünyanın en pahalı algoritmasını da kursanız, verdiğiniz veri çöp ise çıkan sonuç da çöp olur (Garbage In, Garbage Out). Gerçek hayatta veriler eksik, hatalı veya gürültülü gelir. Veri bilimciler zamanının büyük kısmını veriyi temizlemeye ve doğru 'özellikleri' (features) seçmeye harcar.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 1</span> <span>Veri Bilimi Temeli</span></div>
+    <h2>Veri: <span class="hl">Makine Öğrenmesinin Yakıtı</span></h2>
+    <p class="subtitle">En gelişmiş algoritma bile kötü veriyi kurtaramaz: <strong>"Garbage In, Garbage Out"</strong> (Çöp girerse çöp çıkar).</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="badge">1. Veri Toplama</div>
+        <h3>Ham Veri Her Yerde</h3>
+        <p>Tablolar, tıklama kayıtları, sensörler, fotoğraflar, metinler… Ama ham haliyle modele verilemez.</p>
+      </div>
+      <div class="card">
+        <div class="badge">2. Veri Temizleme</div>
+        <h3>Gürültüyü Ayıklama</h3>
+        <p>Eksik hücreler (NaN), tekrar eden kayıtlar, imkansız değerler (ör. <code>Yaş = -5</code>) temizlenir.</p>
+      </div>
+      <div class="card card-accent">
+        <div class="badge">3. Özellik (Feature)</div>
+        <h3>Doğru İpuçlarını Seçme</h3>
+        <p>Ev fiyatı tahmininde <strong>metrekare, konum, oda sayısı</strong> güçlü özelliklerdir; kapı rengi değildir.</p>
+      </div>
+    </div>
+    <div class="analogy-box">
+      <strong>Bölüm Notu:</strong> Veri bilimcilerin işinin yaklaşık <strong>%70-80'i</strong> model kurmak değil, veriyi anlamak, temizlemek ve doğru şekle sokmaktır.
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" data-speaker="1" data-title="Eğitim ve Test Ayrımı (Train / Test Split)"
+    data-notes="Veriyi temizledik, modele vereceğiz. Ama çok kritik bir kural var: Elimizdeki verinin TAMAMINI modele öğretmek için kullanmayız! Genelde %80'ini Eğitim (Train), %20'sini ise saklayıp Test için ayırırız. Neden? Çünkü bir öğrenciye sınavda çıkacak soruların aynısını önceden verirseniz 100 alır ama konuyu öğrenmiş olmaz, sadece ezberlemiş olur. Şimdi sözü 2. arkadaşımıza bırakıyorum: Veriyi hazırladık, peki makine bu veriden NASIL öğreniyor?">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 1</span> <span>Altın Kural</span></div>
+    <h2>Eğitim ve Test Ayrımı <span class="hl">(Train / Test Split)</span></h2>
+    <p class="subtitle">Modelin gerçekten öğrenip öğrenmediğini ölçmek için verinin bir kısmını ondan <strong>gizleriz</strong>.</p>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px;font-weight:800;font-size:15px">
+        <div style="width:70%;background:linear-gradient(90deg,#2b5280,#1e3a5f);color:#faf6ee;display:flex;align-items:center;justify-content:center">Eğitim Seti (%70–80) — Model Çalışır</div>
+        <div style="width:15%;background:#5b4b7a;color:#faf6ee;display:flex;align-items:center;justify-content:center">Doğrulama</div>
+        <div style="width:15%;background:#9a3f1d;color:#faf6ee;display:flex;align-items:center;justify-content:center">Test (%15–20)</div>
+      </div>
+      <div class="grid-3">
+        <div><strong>Eğitim (Train):</strong> Modelin ders çalıştığı kitap ve alıştırmalar.</div>
+        <div><strong>Doğrulama (Validation):</strong> Deneme sınavı — ayarları düzeltmek için.</div>
+        <div><strong>Test (Test):</strong> Gerçek final sınavı — modelin daha önce <em>hiç görmediği</em> veriler.</div>
+      </div>
+    </div>
+    <div class="handoff-box">
+      <span>➡️ <strong>Yasemin'e Pas:</strong></span>
+      <span>"Veriyi temizledik ve Eğitim/Test diye ayırdık. Peki makine bu eğitim verisinden <strong>nasıl</strong> öğreniyor?"</span>
+    </div>
+  </section>
+
+  <!-- ==================== BÖLÜM 2: KONUŞMACI 2 (SLAYT 7-12) ==================== -->
+
+  <!-- SLIDE 7 -->
+  <section class="slide" data-speaker="2" data-title="Makine Nasıl Öğrenir? 3 Ana Paradigma"
+    data-notes="Teşekkürler! Verimiz hazır. Makine öğrenmesinde makinelerin öğrenme biçimini 3 ana aileye ayırıyoruz: 1) Denetimli Öğrenme (öğretmenli, cevap anahtarlı), 2) Denetimsiz Öğrenme (cevap anahtarı yok, kendin grupla), 3) Pekiştirmeli Öğrenme (deneme-yanılma ve ödül-ceza). Şimdi bunları tek tek günlük hayat örnekleriyle inceleyelim.">
+    <div class="eyebrow"><span class="pill">Yasemin • Bölüm 2</span> <span>Öğrenme Paradigmaları</span></div>
+    <h2>Makine Nasıl Öğrenir? <span class="hl">3 Temel Yaklaşım</span></h2>
+    <p class="subtitle">Elimizdeki veride "doğru cevap" (etiket) olup olmamasına ve öğrenme ortamına göre 3 ana yol vardır.</p>
+    <div class="grid-3">
+      <div class="card card-accent">
+        <div class="badge">1. Denetimli (Supervised)</div>
+        <h3>Cevap Anahtarlı Öğrenme</h3>
+        <p>Veride doğru etiketler bellidir. Model örneklerden bakıp yeni verinin cevabını tahmin eder.</p>
+        <p style="margin-top:10px;font-size:14px;color:var(--s2)"><strong>Örnek:</strong> Ev fiyatı, spam tespiti</p>
+      </div>
+      <div class="card">
+        <div class="badge">2. Denetimsiz (Unsupervised)</div>
+        <h3>Kendi Kendine Keşif</h3>
+        <p>Etiket yoktur. Model verideki benzerlikleri, kümeleri ve aykırı durumları kendi bulur.</p>
+        <p style="margin-top:10px;font-size:14px;color:var(--s2)"><strong>Örnek:</strong> Müşteri gruplama, dolandırıcılık</p>
+      </div>
+      <div class="card">
+        <div class="badge">3. Pekiştirmeli (RL)</div>
+        <h3>Ödül ve Ceza ile Öğrenme</h3>
+        <p>Bir ajan ortamda deneme-yanılma yapar; iyi hamlede ödül, kötü hamlede ceza alarak strateji geliştirir.</p>
+        <p style="margin-top:10px;font-size:14px;color:var(--s2)"><strong>Örnek:</strong> Satranç AI, robotik, modern AI</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide" data-speaker="2" data-title="Denetimli Öğrenme 1: Regresyon"
+    data-notes="Denetimli öğrenmenin ilk büyük görevi Regresyon, yani bir SAYI tahmin etmek. Mesela elimizde geçmişte satılmış evlerin metrekaresi ve fiyatları var. Grafikteki noktaların arasından en iyi geçen çizgiyi buluyoruz. Yarın 120 m² yeni bir ev geldiğinde çizgiye bakıp fiyatını tahmin ediyoruz. Hava sıcaklığı, borsa veya satış adedi tahmini hep regresyondur.">
+    <div class="eyebrow"><span class="pill">Yasemin • Bölüm 2</span> <span>Denetimli Öğrenme — 1</span></div>
+    <h2>Regresyon: <span class="hl">Sayısal Değer Tahmini</span></h2>
+    <div class="grid-60-40">
+      <div class="card">
+        <h3>Ne İşe Yarar?</h3>
+        <p style="margin-bottom:12px">Çıktının <strong>sürekli bir sayı</strong> olduğu problemleri çözer. Geçmiş verilerdeki trendi yakalayan matematiksel bir ilişki (çizgi/eğri) öğrenir.</p>
+        <ul>
+          <li><strong>Emlak:</strong> Metrekare ve konuma göre ev fiyatı kaç TL?</li>
+          <li><strong>E-Ticaret:</strong> Gelecek ay kaç adet ürün satılacak?</li>
+          <li><strong>Enerji:</strong> Yarın şehrin elektrik tüketimi kaç MWh olacak?</li>
+        </ul>
+        <div class="analogy-box">
+          <strong>Basit Mantık:</strong> Noktaların ortasından hata payı en düşük olan çizgiyi geçirmek!
+        </div>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 320 240" width="100%">
+          <line x1="40" y1="205" x2="295" y2="205" stroke="#8a7d6c" stroke-width="2"/>
+          <line x1="40" y1="205" x2="40" y2="20" stroke="#8a7d6c" stroke-width="2"/>
+          <text x="170" y="232" text-anchor="middle" fill="#5b5144" font-size="13">Metrekare (m²)</text>
+          <text x="16" y="115" text-anchor="middle" fill="#5b5144" font-size="13" transform="rotate(-90 16 115)">Fiyat (Milyon ₺)</text>
+          <!-- Data points -->
+          <circle cx="70" cy="180" r="5" fill="#5b5144"/>
+          <circle cx="95" cy="162" r="5" fill="#5b5144"/>
+          <circle cx="120" cy="155" r="5" fill="#5b5144"/>
+          <circle cx="148" cy="130" r="5" fill="#5b5144"/>
+          <circle cx="172" cy="126" r="5" fill="#5b5144"/>
+          <circle cx="200" cy="100" r="5" fill="#5b5144"/>
+          <circle cx="235" cy="86" r="5" fill="#5b5144"/>
+          <circle cx="268" cy="58" r="5" fill="#5b5144"/>
+          <!-- Regression line -->
+          <line x1="55" y1="190" x2="282" y2="48" stroke="#235c45" stroke-width="3.5"/>
+          <!-- Prediction -->
+          <circle cx="185" cy="109" r="7" fill="#9a3f1d" stroke="#faf6ee" stroke-width="2"/>
+          <text x="195" y="102" fill="#9a3f1d" font-size="12" font-weight="700">Yeni Tahmin!</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide" data-speaker="2" data-title="Denetimli Öğrenme 2: Sınıflandırma"
+    data-notes="İkinci büyük görev Sınıflandırma (Classification): Bu sefer sayı değil, KATEGORİ (etiket) tahmin ediyoruz. Mesela bu e-posta spam mı değil mi? Bu müşteri kredisini öder mi ödemez mi? Bunun en kolay anlaşılan algoritmalarından biri Karar Ağacı (Decision Tree): Tıpkı '20 Soru' oyunu gibi adım adım evet/hayır soruları sorarak doğru etikete ulaşır.">
+    <div class="eyebrow"><span class="pill">Yasemin • Bölüm 2</span> <span>Denetimli Öğrenme — 2</span></div>
+    <h2>Sınıflandırma: <span class="hl">Doğru Etiketi Bulma</span></h2>
+    <div class="grid-60-40">
+      <div class="card">
+        <h3>Ne İşe Yarar?</h3>
+        <p style="margin-bottom:12px">Veriyi önceden tanımlı <strong>sınıflardan birine</strong> yerleştirir (Evet/Hayır veya Kedi/Köpek/Kuş gibi).</p>
+        <ul>
+          <li><strong>E-posta:</strong> Spam mı, normal mail mi?</li>
+          <li><strong>Finans:</strong> Kredi başvurusu onaylansın mı, riskli mi?</li>
+          <li><strong>Sağlık:</strong> Tümör iyi huylu mu, kötü huylu mu?</li>
+        </ul>
+        <div class="analogy-box">
+          <strong>Karar Ağacı (Decision Tree):</strong> "20 Soru" oyunu gibi en ayırt edici soruları sırayla sorarak karar verir.
+        </div>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 320 240" width="100%">
+          <rect x="85" y="14" width="150" height="38" rx="10" fill="rgba(35,92,69,0.12)" stroke="#235c45" stroke-width="2"/>
+          <text x="160" y="38" text-anchor="middle" fill="#1f1913" font-size="12.5" font-weight="700">Şüpheli link var mı?</text>
+          <line x1="125" y1="52" x2="75" y2="98" stroke="#7c7060" stroke-width="2"/>
+          <line x1="195" y1="52" x2="245" y2="98" stroke="#7c7060" stroke-width="2"/>
+          <text x="86" y="78" fill="#a32a36" font-size="11.5" font-weight="700">Evet</text>
+          <text x="225" y="78" fill="#235c45" font-size="11.5" font-weight="700">Hayır</text>
+
+          <rect x="20" y="98" width="110" height="36" rx="10" fill="rgba(163,42,54,0.13)" stroke="#a32a36" stroke-width="2"/>
+          <text x="75" y="120" text-anchor="middle" fill="#a32a36" font-size="13" font-weight="800">SPAM</text>
+
+          <rect x="175" y="98" width="132" height="36" rx="10" fill="rgba(30,58,95,0.11)" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="241" y="120" text-anchor="middle" fill="#1f1913" font-size="12" font-weight="700">Tanıdık gönderici?</text>
+
+          <line x1="215" y1="134" x2="180" y2="182" stroke="#7c7060" stroke-width="2"/>
+          <line x1="265" y1="134" x2="282" y2="182" stroke="#7c7060" stroke-width="2"/>
+
+          <rect x="128" y="182" width="95" height="34" rx="9" fill="rgba(35,92,69,0.14)" stroke="#235c45" stroke-width="2"/>
+          <text x="175" y="203" text-anchor="middle" fill="#235c45" font-size="12.5" font-weight="800">NORMAL</text>
+
+          <rect x="236" y="182" width="76" height="34" rx="9" fill="rgba(154,63,29,0.12)" stroke="#9a3f1d" stroke-width="2"/>
+          <text x="274" y="203" text-anchor="middle" fill="#9a3f1d" font-size="12" font-weight="800">İNCELE</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide" data-speaker="2" data-title="Denetimsiz Öğrenme: Kümeleme & Anomali"
+    data-notes="Peki elimizde hiç etiket yoksa? İşte burada Denetimsiz Öğrenme devreye girer. İki çok popüler kullanımı vardır: Birincisi Kümeleme (Clustering) — örneğin bir e-ticaret sitesinin müşterilerini alışveriş alışkanlıklarına göre otomatik gruplaması. İkincisi Anomali Tespiti — kredi kartınız normalde hep aynı şehirde kullanılıyorken gece 3'te başka ülkeden yüksek harcama yapılırsa sistem 'bu normal kümenin dışında' deyip alarm verir.">
+    <div class="eyebrow"><span class="pill">Yasemin • Bölüm 2</span> <span>Denetimsiz Öğrenme</span></div>
+    <h2>Etiket Yoksa: <span class="hl">Kümeleme ve Anomali Tespiti</span></h2>
+    <div class="grid-60-40">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card">
+          <div class="badge">Kümeleme (Clustering)</div>
+          <h3>Benzer Olanları Grupla</h3>
+          <p>Model, verideki doğal grupları kendi keşfeder. Örneğin <strong>müşteri segmentasyonu</strong> (indirim avcıları, sadık müşteriler, tek seferlik alıcılar) veya Spotify'da benzer şarkıları gruplama.</p>
+        </div>
+        <div class="card">
+          <div class="badge">Anomali Tespiti</div>
+          <h3>Sürüden Ayrılanı Yakala</h3>
+          <p>Normal davranış kalıbını öğrenip dışına çıkan garip veriyi yakalar: <strong>Kredi kartı dolandırıcılığı</strong>, fabrika makinelerinde arıza sinyali veya siber saldırı tespiti.</p>
+        </div>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 320 250" width="100%">
+          <!-- Cluster 1 -->
+          <circle cx="90" cy="85" r="46" fill="rgba(30,58,95,0.10)" stroke="#1e3a5f" stroke-dasharray="4 4"/>
+          <circle cx="78" cy="75" r="6" fill="#1e3a5f"/><circle cx="96" cy="70" r="6" fill="#1e3a5f"/>
+          <circle cx="88" cy="96" r="6" fill="#1e3a5f"/><circle cx="106" cy="90" r="6" fill="#1e3a5f"/>
+          <text x="90" y="146" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="700">Küme A</text>
+          <!-- Cluster 2 -->
+          <circle cx="215" cy="165" r="48" fill="rgba(35,92,69,0.09)" stroke="#235c45" stroke-dasharray="4 4"/>
+          <circle cx="200" cy="155" r="6" fill="#235c45"/><circle cx="222" cy="150" r="6" fill="#235c45"/>
+          <circle cx="210" cy="178" r="6" fill="#235c45"/><circle cx="232" cy="172" r="6" fill="#235c45"/>
+          <text x="215" y="230" text-anchor="middle" fill="#235c45" font-size="12" font-weight="700">Küme B</text>
+          <!-- Anomaly -->
+          <circle cx="255" cy="58" r="9" fill="#a32a36" stroke="#faf6ee" stroke-width="2"/>
+          <text x="255" y="38" text-anchor="middle" fill="#a32a36" font-size="12.5" font-weight="800">Anomali!</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide" data-speaker="2" data-title="Pekiştirmeli Öğrenme (Reinforcement Learning)"
+    data-notes="Üçüncü yaklaşım Pekiştirmeli Öğrenme (RL). Burada sabit bir tablo yok; bir Ajan (Agent), bir Ortam (Environment), yaptığı Eylemler ve aldığı Ödül/Ceza var. Bir köpeğe oturmayı öğretmek veya bir çocuğun bisiklet sürmeyi düşe kalka öğrenmesi gibi. Satranç ve Go'da dünya şampiyonlarını yenen AlphaGo böyle eğitildi. NOT: Bu ödül-ceza fikrini aklınızda tutun, 4. arkadaşımız günümüz ajanlarını ve Jev modelini anlatırken bunun modern haline geri dönecek!">
+    <div class="eyebrow"><span class="pill">Yasemin • Bölüm 2</span> <span>Pekiştirmeli Öğrenme (RL)</span></div>
+    <h2>Deneme, Yanılma ve <span class="hl">Ödül Döngüsü</span></h2>
+    <div class="grid-60-40">
+      <div class="card">
+        <h3>Nasıl Çalışır?</h3>
+        <p style="margin-bottom:12px">Ajan ortamı gözlemler, bir hamle yapar. Hamle hedefe yaklaştırıyorsa <strong>+Ödül</strong>, uzaklaştırıyorsa <strong>-Ceza</strong> alır. Zamanla en yüksek toplam ödülü getiren stratejiyi (policy) öğrenir.</p>
+        <ul>
+          <li><strong>Oyunlar:</strong> Satranç, Go (AlphaGo), Atari, Dota 2.</li>
+          <li><strong>Gerçek Dünya:</strong> Robot kolların yürüme/kavrama öğrenmesi, otonom araç kararları.</li>
+          <li><strong>Modern AI Köprüsü:</strong> ChatGPT'yi insan tercihlerine hizalamada (RLHF) ve karar modellerinde (Bölüm 4!) kritik rol oynar.</li>
+        </ul>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 320 240" width="100%">
+          <rect x="95" y="20" width="130" height="48" rx="12" fill="rgba(35,92,69,0.13)" stroke="#235c45" stroke-width="2.5"/>
+          <text x="160" y="49" text-anchor="middle" fill="#1f1913" font-size="15" font-weight="800">AJAN (Agent)</text>
+
+          <rect x="85" y="168" width="150" height="48" rx="12" fill="rgba(30,58,95,0.11)" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="160" y="197" text-anchor="middle" fill="#1f1913" font-size="15" font-weight="800">ORTAM (Env)</text>
+
+          <!-- Right arrow: Action -->
+          <path d="M 225 44 C 285 44, 285 192, 235 192" fill="none" stroke="#9a3f1d" stroke-width="2.5"/>
+          <polygon points="235,192 245,186 245,198" fill="#9a3f1d"/>
+          <text x="275" y="122" text-anchor="middle" fill="#9a3f1d" font-size="13" font-weight="700">Eylem</text>
+
+          <!-- Left arrow: State + Reward -->
+          <path d="M 85 192 C 30 192, 30 44, 95 44" fill="none" stroke="#235c45" stroke-width="2.5"/>
+          <polygon points="95,44 85,38 85,50" fill="#235c45"/>
+          <text x="48" y="114" text-anchor="middle" fill="#235c45" font-size="12.5" font-weight="700">Durum</text>
+          <text x="48" y="132" text-anchor="middle" fill="#235c45" font-size="12.5" font-weight="700">&amp; Ödül</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 (INTERACTIVE: Overfitting / Underfitting) -->
+  <section class="slide" data-speaker="2" data-title="Model Değerlendirme: Ezberleme (Overfitting)"
+    data-notes="Modeli eğittik, peki gerçekten iyi mi? Burada en meşhur problem Overfitting (Aşırı Öğrenme / Ezberleme). Ekrandaki butonlara tıklayarak 3 durumu görebiliriz: Underfitting derse hiç çalışmamış öğrenci gibi, Overfitting sadece geçmiş soruları ezberlemiş öğrenci gibi — eğitimde %99 yapar ama yeni soruda patlar! Ayrıca sadece 'Doğruluk (Accuracy)' metriğine güvenmek tehlikelidir: 100 hastadan 99'u sağlıklıysa herkese 'sağlıklı' diyen aptal model bile %99 doğru görünür! Şimdi sözü 3. arkadaşımıza bırakıyorum.">
+    <div class="eyebrow"><span class="pill">Yasemin • Bölüm 2</span> <span>İnteraktif — Model Başarısı</span></div>
+    <h2>Ezberlemek mi, Öğrenmek mi? <span class="hl">Overfitting</span></h2>
+    <div class="seg-controls" id="fitControls" style="margin-bottom:12px">
+      <button class="seg-btn" onclick="setFitMode('under')">1. Yetersiz Öğrenme (Underfitting)</button>
+      <button class="seg-btn active" onclick="setFitMode('good')">2. İdeal Genelleme (Doğru Öğrenme)</button>
+      <button class="seg-btn" onclick="setFitMode('over')">3. Ezberleme (Overfitting)</button>
+    </div>
+    <div class="grid-60-40">
+      <div class="card card-sm" style="text-align:center">
+        <svg id="fitSvg" viewBox="0 0 420 205" width="100%" style="max-height:220px">
+          <line x1="35" y1="190" x2="395" y2="190" stroke="#8a7d6c" stroke-width="2"/>
+          <line x1="35" y1="190" x2="35" y2="20" stroke="#8a7d6c" stroke-width="2"/>
+          <!-- Points -->
+          <circle cx="65" cy="165" r="5" fill="#4a4137"/>
+          <circle cx="105" cy="135" r="5" fill="#4a4137"/>
+          <circle cx="145" cy="95" r="5" fill="#4a4137"/>
+          <circle cx="190" cy="70" r="5" fill="#4a4137"/>
+          <circle cx="240" cy="64" r="5" fill="#4a4137"/>
+          <circle cx="290" cy="88" r="5" fill="#4a4137"/>
+          <circle cx="335" cy="128" r="5" fill="#4a4137"/>
+          <circle cx="375" cy="162" r="5" fill="#4a4137"/>
+          <!-- Dynamic curve -->
+          <path id="fitPath" d="M 55 170 Q 215 15 380 165" fill="none" stroke="#235c45" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card card-accent" id="fitInfo">
+        <div class="badge" id="fitBadge">İdeal Durum</div>
+        <h3 id="fitTitle">Genelleme Başarısı Yüksek</h3>
+        <p id="fitDesc">Model verideki asıl örüntüyü yakaladı. Hem eğitim setinde hem de daha önce görmediği test verisinde tutarlı sonuç verir.</p>
+        <div class="analogy-box" id="fitAnalogy" style="margin-top:12px">
+          <strong>Öğrenci Analojisi:</strong> Konunun mantığını kavrayan öğrenci — sınavda farklı soru gelince de çözer.
+        </div>
+      </div>
+    </div>
+    <div class="handoff-box">
+      <span>➡️ <strong>Neslihan'a Pas:</strong></span>
+      <span>"Klasik ML tablolarla harika. Peki fotoğraf, ses ve insan dili gibi dev ve karmaşık verileri nasıl işleyeceğiz?"</span>
+    </div>
+  </section>
+
+  <!-- ==================== BÖLÜM 3: KONUŞMACI 3 (SLAYT 13-18) ==================== -->
+
+  <!-- SLIDE 13 -->
+  <section class="slide" data-speaker="3" data-title="Yapay Sinir Ağları (ANN)"
+    data-notes="Klasik ML tablo verilerinde çok iyidir ama iş fotoğraf, ses veya insan diline gelince yetmez. İşte burada insan beynindeki nöronlardan ilham alan Yapay Sinir Ağları (ANN) devreye girer. Bir giriş katmanımız, arada bilgiyi işleyen gizli katmanlarımız ve çıkış katmanımız var. Her bağlantı çizgisinin bir 'ağırlığı' (weight) vardır — modelin öğrendiği bilgi aslında bu sayısal ağırlıklarda saklanır!">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Derin Öğrenmeye Giriş</span></div>
+    <h2>Yapay Sinir Ağları <span class="hl">(Neural Networks)</span></h2>
+    <div class="grid-60-40">
+      <div class="card">
+        <h3>Beyinden İlham Alan Mimari</h3>
+        <ul>
+          <li><strong>Nöronlar:</strong> Gelen sayıları toplar, bir eşik fonksiyonundan geçirip sonraki katmana aktarır.</li>
+          <li><strong>Ağırlıklar (Weights):</strong> Hangi bilginin ne kadar önemli olduğunu belirleyen ayar düğmeleri.</li>
+          <li><strong>Katmanlar:</strong> Giriş → Gizli Katmanlar → Çıkış. Gizli katman sayısı arttıkça buna <strong>Derin Öğrenme (Deep Learning)</strong> deriz.</li>
+        </ul>
+        <div class="analogy-box">
+          <strong>Analoji:</strong> Bir müzik mikserindeki binlerce ses düğmesi gibi — doğru melodiyi (tahmini) bulana kadar düğmeleri ayarlıyoruz.
+        </div>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 340 230" width="100%">
+          <!-- Connections -->
+          <g stroke="rgba(110,44,75,0.28)" stroke-width="1.5">
+            <line x1="55" y1="55" x2="145" y2="40"/><line x1="55" y1="55" x2="145" y2="95"/><line x1="55" y1="55" x2="145" y2="150"/><line x1="55" y1="55" x2="145" y2="195"/>
+            <line x1="55" y1="115" x2="145" y2="40"/><line x1="55" y1="115" x2="145" y2="95"/><line x1="55" y1="115" x2="145" y2="150"/><line x1="55" y1="115" x2="145" y2="195"/>
+            <line x1="55" y1="175" x2="145" y2="40"/><line x1="55" y1="175" x2="145" y2="95"/><line x1="55" y1="175" x2="145" y2="150"/><line x1="55" y1="175" x2="145" y2="195"/>
+            <line x1="145" y1="40" x2="235" y2="75"/><line x1="145" y1="95" x2="235" y2="75"/><line x1="145" y1="150" x2="235" y2="75"/><line x1="145" y1="195" x2="235" y2="75"/>
+            <line x1="145" y1="40" x2="235" y2="155"/><line x1="145" y1="95" x2="235" y2="155"/><line x1="145" y1="150" x2="235" y2="155"/><line x1="145" y1="195" x2="235" y2="155"/>
+            <line x1="235" y1="75" x2="300" y2="115"/><line x1="235" y1="155" x2="300" y2="115"/>
+          </g>
+          <!-- Nodes -->
+          <circle cx="55" cy="55" r="11" fill="#1e3a5f"/><circle cx="55" cy="115" r="11" fill="#1e3a5f"/><circle cx="55" cy="175" r="11" fill="#1e3a5f"/>
+          <circle cx="145" cy="40" r="11" fill="#6e2c4b"/><circle cx="145" cy="95" r="11" fill="#6e2c4b"/><circle cx="145" cy="150" r="11" fill="#6e2c4b"/><circle cx="145" cy="195" r="11" fill="#6e2c4b"/>
+          <circle cx="235" cy="75" r="11" fill="#6e2c4b"/><circle cx="235" cy="155" r="11" fill="#6e2c4b"/>
+          <circle cx="300" cy="115" r="13" fill="#9a3f1d"/>
+          <text x="55" y="218" text-anchor="middle" fill="#5b5144" font-size="11.5">Giriş</text>
+          <text x="190" y="218" text-anchor="middle" fill="#6e2c4b" font-size="11.5">Gizli Katmanlar</text>
+          <text x="300" y="218" text-anchor="middle" fill="#9a3f1d" font-size="11.5">Çıkış</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14 -->
+  <section class="slide" data-speaker="3" data-title="Sinir Ağı Nasıl Öğrenir? (Backpropagation)"
+    data-notes="Peki bu milyonlarca ağırlık kendi kendine nasıl doğru değerini buluyor? Mantığı şaşırtıcı derecede sade bir döngüdür: 1) Ağ bir tahmin yapar (başta tamamen rastgele ve yanlış). 2) Gerçek cevapla arasındaki hatayı (Loss) ölçer. 3) Geriye dönüp 'hangi ağırlık bu hataya ne kadar sebep olduysa onu biraz düzelt' der (Backpropagation). Bu döngü milyonlarca kez tekrarlandığında ağ ustalaşır.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Öğrenme Mekanizması</span></div>
+    <h2>Ağ Nasıl Öğrenir? <span class="hl">Hata Yap ve Düzelt</span></h2>
+    <p class="subtitle">Formüle boğmadan 4 adımda Derin Öğrenme döngüsü (<em>Backpropagation</em> mantığı):</p>
+    <div class="grid-4">
+      <div class="card card-sm">
+        <div class="badge">Adım 1</div>
+        <h3>Tahmin Et</h3>
+        <p style="font-size:15px">Veri ağdan geçer (İleri Yayılım). Başlangıçta ağırlıklar rastgele olduğu için tahmin kötüdür.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="badge">Adım 2</div>
+        <h3>Hatayı Ölç (Loss)</h3>
+        <p style="font-size:15px">Tahmin ile gerçek cevap arasındaki fark hesaplanır: "Ne kadar yanıldık?"</p>
+      </div>
+      <div class="card card-sm card-accent">
+        <div class="badge">Adım 3</div>
+        <h3>Geriye Bildir</h3>
+        <p style="font-size:15px">Hata geriye doğru yayılır (<em>Backpropagation</em>): Hangi ağırlık ne kadar hatalıydı?</p>
+      </div>
+      <div class="card card-sm">
+        <div class="badge">Adım 4</div>
+        <h3>Ağırlığı Güncelle</h3>
+        <p style="font-size:15px">Ağırlıklar küçük adımlarla düzeltilir ve süreç milyonlarca kez tekrarlanır.</p>
+      </div>
+    </div>
+    <div class="analogy-box">
+      <strong>Analoji:</strong> Gözü kapalı basket atan birine koçun her atışta <em>"20 cm sola, biraz daha sert at"</em> diye geri bildirim vermesi gibi.
+    </div>
+  </section>
+
+  <!-- SLIDE 15 -->
+  <section class="slide" data-speaker="3" data-title="Derin Öğrenme ve Bilgisayarlı Görü (CNN)"
+    data-notes="Derin Öğrenme'nin ilk büyük zaferi görüntülerde oldu. Bilgisayar bir fotoğrafı bizim gibi görmez; sadece 0-255 arası sayılardan oluşan bir piksel matrisi görür. Evrişimli Sinir Ağları (CNN) katman katman çalışır: İlk katman çizgileri ve kenarları bulur, orta katman göz-kulak gibi parçaları, son katman ise 'bu bir kedi' veya 'bu röntgende tümör var' sonucuna ulaşır.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Bilgisayarlı Görü (Computer Vision)</span></div>
+    <h2>Bilgisayar Bir Fotoğrafı <span class="hl">Nasıl Görür?</span></h2>
+    <p class="subtitle">Derin katmanlar ham pikselleri adım adım anlamlı kavramlara dönüştürür (CNN mimarisi).</p>
+    <div class="card" style="margin-bottom:18px">
+      <div class="flow-row" style="justify-content:space-between">
+        <div class="flow-node">Ham Pikseller<br><span style="font-size:12px;color:var(--text-muted)">[255, 128, 12...]</span></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">1. Katman<br><span style="font-size:12px;color:var(--text-muted)">Kenarlar &amp; Çizgiler</span></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">2. Katman<br><span style="font-size:12px;color:var(--text-muted)">Dokular &amp; Parçalar</span></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">3. Katman<br><span style="font-size:12px;color:var(--text-muted)">Yüz / Tekerlek / Organ</span></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node highlight">Karar<br><span style="font-size:12px">"Yaya Geçidi %98"</span></div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card card-sm"><h3>Tıbbi Görüntüleme</h3><p style="font-size:15px">MR ve röntgenlerde doktorlara erken teşhis desteği.</p></div>
+      <div class="card card-sm"><h3>Otonom Sürüş</h3><p style="font-size:15px">Şerit, tabela, yaya ve diğer araçların anlık tespiti.</p></div>
+      <div class="card card-sm"><h3>Kalite Kontrol</h3><p style="font-size:15px">Fabrika bantlarında milimetrik üretim hatası yakalama.</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16 -->
+  <section class="slide" data-speaker="3" data-title="Doğal Dil İşleme (NLP) ve Transformer"
+    data-notes="Peki insan dili? Bilgisayar harfleri doğrudan anlamaz. Önce cümleyi 'Token' dediğimiz parçalara böler, sonra her parçayı anlamını taşıyan sayı listelerine (Embedding / Vektör) çevirir — örneğin 'kral' ile 'kraliçe' vektör uzayında birbirine yakındır. 2017'de gelen Transformer mimarisi ve 'Attention (Dikkat)' mekanizması, modelin bir cümledeki kelimelerin birbirleriyle olan ilişkisini aynı anda görmesini sağladı ve her şeyi değiştirdi.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Doğal Dil İşleme (NLP)</span></div>
+    <h2>Dili Anlamak ve <span class="hl">Transformer Devrimi (2017)</span></h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="badge">Metinden Sayıya</div>
+        <h3>Token &amp; Embedding (Vektör)</h3>
+        <p style="margin-bottom:10px">Bilgisayar metni kelimelere/hecelere (<strong>Token</strong>) böler ve her birini anlamını koruyan sayı koordinatlarına (<strong>Embedding</strong>) dönüştürür.</p>
+        <div class="flow-row">
+          <div class="flow-node">"Veri Bilimi"</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node">[Veri] [Bilim] [i]</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node highlight">[0.82, -0.14, 0.59...]</div>
+        </div>
+        <p style="font-size:14.5px;color:var(--text-muted)">Anlamca yakın kelimeler (örn. <em>doktor</em> ve <em>hastane</em>) matematiksel uzayda birbirine yakın durur. <em>(Bölüm 4'te RAG'ın temeli!)</em></p>
+      </div>
+      <div class="card card-accent">
+        <div class="badge">2017 Kırılma Noktası</div>
+        <h3>Attention (Dikkat) Mekanizması</h3>
+        <p style="margin-bottom:10px">Eski modeller cümleyi tek tek okuyup başını unutuyordu. <strong>Transformer</strong>, cümledeki tüm kelimelere paralel bakar ve hangisinin hangisiyle ilişkili olduğunu anlar:</p>
+        <div class="analogy-box" style="margin-top:8px">
+          <em>"Kedi masanın üstündeki bardağa vurdu, çünkü <strong>o</strong> çok yaramazdı."</em><br>
+          → Attention, <strong>"o"</strong> kelimesinin bardağa değil <strong>kediye</strong> ait olduğunu çözer.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17 -->
+  <section class="slide" data-speaker="3" data-title="Üretken Yapay Zeka ve LLM'ler"
+    data-notes="Transformer mimarisini devasa internet metinleri ve dev GPU kümeleriyle büyütünce ortaya Büyük Dil Modelleri (LLM) çıktı: ChatGPT, Claude, Gemini. Burada çok büyük bir sıçrama oldu: Artık sadece sınıflandırma veya sayı tahmini yapmıyoruz, sıfırdan metin, kod, görsel ÜRETİYORUZ. Ama perde arkasında LLM'in yaptığı temel iş 'otoregresif' olarak bir sonraki en olası token'ı kelime kelime tahmin etmektir.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Üretken Yapay Zeka (GenAI)</span></div>
+    <h2>Büyük Dil Modelleri <span class="hl">(LLM) Nasıl Çalışır?</span></h2>
+    <p class="subtitle">Tahmin etmekten <strong>üretmeye</strong> geçiş — ama temel mekanizma şaşırtıcı derecede nettir: <em>Bir sonraki token tahmini.</em></p>
+    <div class="card card-accent" style="margin-bottom:18px">
+      <div class="badge">Otoregresif (Kelime Kelime) Üretim</div>
+      <div class="flow-row" style="font-size:17px">
+        <div class="flow-node">"Veri bilimi geleceğin"</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node highlight">en (%64)</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node highlight">önemli (%52)</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node highlight">mesleğidir. (%71)</div>
+      </div>
+      <p style="font-size:15px;margin-top:8px">Model her yeni kelimeyi üretirken tüm önceki bağlamı tekrar hesaba katar. Milyarlarca parametre ve trilyonlarca kelimeyle eğitilince ortaya akıl yürütme, kodlama ve özetleme yeteneği çıkar.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card card-sm"><h3>Çok Amaçlılık</h3><p style="font-size:15px">Tek model; çeviri, özet, kod yazma, sohbet ve analiz yapabilir.</p></div>
+      <div class="card card-sm"><h3>Prompt ile Yönetim</h3><p style="font-size:15px">Yeni kod yazmadan sadece doğal dil komutuyla yönlendirilebilir.</p></div>
+      <div class="card card-sm"><h3>Maliyet &amp; Hız Gerçeği</h3><p style="font-size:15px">Kelime kelime üretim yaptığı için her adım ayrı işlem ve gecikme demektir.</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 18 -->
+  <section class="slide" data-speaker="3" data-title="LLM'lerin 4 Büyük Sınırı (Pas Slaytı)"
+    data-notes="LLM'ler inanılmaz ama kusursuz değil! Gerçek bir şirket veya ürün kurmaya kalktığınızda 4 dev duvarla karşılaşırsınız: 1) Eğitim tarihinden sonrasını ve sizin özel belgelerinizi bilmezler. 2) Bilmedikleri yerde kendinden emin şekilde uydururlar (Halüsinasyon). 3) Tek başlarına bilgisayarda işlem/aksiyon alamazlar, sadece metin yazarlar. 4) Basit bir 'evet/hayır' kararında bile dev bir dil modelini çalıştırmak yavaş ve pahalıdır. Peki bugün 2026'da mühendisler bu 4 duvarı nasıl aşıyor? Sözü büyük final için 4. arkadaşımıza bırakıyorum!">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Sınırlar ve Kritik Geçiş</span></div>
+    <h2>Peki LLM Tek Başına Yeterli mi? <span class="hl">4 Büyük Duvar</span></h2>
+    <p class="subtitle">Bir LLM'i olduğu gibi gerçek hayat ürününe koyduğunuzda hemen şu 4 sorunla karşılaşırsınız:</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="badge">Duvar 1 • Bilgi Sınırı</div>
+        <h3>Güncel ve Özel Veriyi Bilmez</h3>
+        <p>Eğitim tarihinde donmuştur; bugünün haberlerini veya şirketinizin iç dokümanlarını bilemez.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Duvar 2 • Halüsinasyon</div>
+        <h3>Kendinden Emin Uydurma</h3>
+        <p>Olasılığa göre sonraki kelimeyi seçtiği için bilmediğinde bile gayet ikna edici yanlış bilgi üretebilir.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Duvar 3 • Pasiflik</div>
+        <h3>Tek Başına Aksiyon Alamaz</h3>
+        <p>Sadece metin üretir; veritabanı sorgulayamaz, kod çalıştıramaz, e-posta gönderemez.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Duvar 4 • Verimlilik</div>
+        <h3>Her Karar İçin Yavaş ve Pahalı</h3>
+        <p>Basit bir sınıflandırma veya yönlendirme için bile kelime kelime üreten dev bir modeli çağırmak israftır.</p>
+      </div>
+    </div>
+    <div class="handoff-box">
+      <span>🚀 <strong>Ertu'ya (Final) Pas:</strong></span>
+      <span>"İşte bu 4 duvarı aşmak için 2026'da artık sadece <em>model</em> değil, <strong>AI Sistemleri</strong> kuruyoruz!"</span>
+    </div>
+  </section>
+
+  <!-- ==================== BÖLÜM 4: KONUŞMACI 4 — SEN (SLAYT 19-29) ==================== -->
+
+  <!-- SLIDE 19 -->
+  <section class="slide" data-speaker="4" data-title="Bölüm 4: Modelden Gerçek Sisteme"
+    data-notes="Teşekkürler! Arkadaşlar bize 1950'den LLM'lere kadar harika bir zemin hazırladı. Şimdi gelelim bugün 2026'da sektörde asıl konuşulanlara! Eskiden soru şuydu: 'Hangi modeli eğitelim?' Bugün soru şu: 'Bu modelin etrafına nasıl güvenilir, hızlı ve aksiyon alan bir SİSTEM kuralım?' Bu bölümde 7 güncel yapı taşını birbirine bağlayarak göreceğiz: RAG, Fine-Tuning, Pipeline, Agents, Jev, Harness ve Evals.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4 (Final)</span> <span>2026'da Modern AI Mühendisliği</span></div>
+    <h1>Modelden Sisteme:<br><span class="hl">Bugünün Yapay Zeka Mimarisi</span></h1>
+    <p class="subtitle">LLM sadece bir <strong>bileşendir</strong>. Gerçek dünyada çalışan yapay zeka, o bileşenin etrafına örülen mühendislik katmanlarıyla ortaya çıkar.</p>
+    <div class="grid-4">
+      <div class="card card-sm card-accent"><h3>1. RAG &amp; Fine-Tune</h3><p style="font-size:14px">Bilgi ve uzmanlık kazandırma.</p></div>
+      <div class="card card-sm card-accent"><h3>2. Pipeline &amp; Agents</h3><p style="font-size:14px">Çok adımlı akış ve araç kullanımı.</p></div>
+      <div class="card card-sm card-accent"><h3>3. Jev &amp; Harness</h3><p style="font-size:14px">Hızlı karar katmanı ve güvenli iskelet.</p></div>
+      <div class="card card-sm card-accent"><h3>4. Evals &amp; Context</h3><p style="font-size:14px">Ölçümleme ve bağlam mühendisliği.</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 22 (ANIMATED & INTERACTIVE RAG) -->
+  <section class="slide" data-speaker="4" data-title="RAG (Retrieval-Augmented Generation)"
+    data-notes="İlk duvar neydi? LLM'in güncel/özel veriyi bilmemesi ve uydurması. Çözüm: RAG! Ben bunu 'açık kitap sınavı' diye özetliyorum. Şemada 2 ayrı katman var — bunu iyi ayıralım: Üst katman (Hazırlık/İndeksleme) 1 kez yapılır: PDF'ler küçük parçalara (Chunk) bölünür, Embedding modeliyle sayı vektörüne çevrilip Vektör Veritabanına konur. Alt katman (Canlı Sorgu) her soruda çalışır: Kullanıcının sorusu da vektöre çevrilir, veritabanından anlamca en yakın 3 paragraf çekilir (Retrieve), soruyla birleştirilip LLM'e verilir ve model kanıta dayalı, kaynaklı cevap üretir (Generate)! Aşağıdaki adımlara tıklayarak akışı tek tek vurgulayabiliriz.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4</span> <span>Hareketli Mimari — Bilgi Katmanı</span></div>
+    <h2>RAG: <span class="hl">Modele Açık Kitap Sınavı Yaptırmak</span></h2>
+
+    <div class="card card-accent" style="padding:14px 18px">
+      <svg id="ragSvg" viewBox="0 0 1040 278" width="100%" style="display:block">
+        <defs>
+          <marker id="arrNavy" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#1e3a5f"/>
+          </marker>
+          <marker id="arrRust" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#9a3f1d"/>
+          </marker>
+          <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#235c45"/>
+          </marker>
+        </defs>
+
+        <!-- Band 1: Offline Indexing -->
+        <rect x="8" y="6" width="1024" height="108" rx="10" fill="#f4ede0" stroke="#d5c8b2" stroke-dasharray="5 4"/>
+        <text x="22" y="25" fill="#1e3a5f" font-size="12" font-weight="800">AŞAMA 1 • HAZIRLIK / İNDEKSLEME (Önceden 1 Kez Yapılır)</text>
+
+        <g class="diag-box" id="rag-n0">
+          <rect x="24" y="38" width="175" height="62" rx="8" fill="#faf6ee" stroke="#1e3a5f" stroke-width="1.8"/>
+          <text x="111" y="64" text-anchor="middle" fill="#1f1913" font-size="13.5" font-weight="800">PDF / Dokümanlar</text>
+          <text x="111" y="84" text-anchor="middle" fill="#5b5144" font-size="11.5">Yönetmelik, Notlar, Wiki</text>
+        </g>
+
+        <path id="ragP1" d="M 199 69 L 258 69" stroke="#1e3a5f" stroke-width="2.2" class="flow-line-slow" marker-end="url(#arrNavy)"/>
+        <circle r="4" fill="#1e3a5f"><animateMotion dur="2s" repeatCount="indefinite" path="M 199 69 L 258 69"/></circle>
+
+        <g class="diag-box" id="rag-n1">
+          <rect x="262" y="38" width="185" height="62" rx="8" fill="#faf6ee" stroke="#1e3a5f" stroke-width="1.8"/>
+          <text x="354" y="64" text-anchor="middle" fill="#1f1913" font-size="13.5" font-weight="800">Parçalama (Chunking)</text>
+          <text x="354" y="84" text-anchor="middle" fill="#5b5144" font-size="11.5">Metni küçük paragraflara böl</text>
+        </g>
+
+        <path d="M 447 69 L 506 69" stroke="#1e3a5f" stroke-width="2.2" class="flow-line-slow" marker-end="url(#arrNavy)"/>
+        <circle r="4" fill="#1e3a5f"><animateMotion dur="2s" repeatCount="indefinite" path="M 447 69 L 506 69"/></circle>
+
+        <g class="diag-box" id="rag-n2">
+          <rect x="510" y="38" width="200" height="62" rx="8" fill="#faf6ee" stroke="#1e3a5f" stroke-width="1.8"/>
+          <text x="610" y="64" text-anchor="middle" fill="#1f1913" font-size="13.5" font-weight="800">Embedding (Vektör)</text>
+          <text x="610" y="84" text-anchor="middle" fill="#5b5144" font-size="11.5">[0.81, -0.24, 0.49...]</text>
+        </g>
+
+        <path d="M 710 69 L 769 69" stroke="#1e3a5f" stroke-width="2.2" class="flow-line-slow" marker-end="url(#arrNavy)"/>
+        <circle r="4" fill="#1e3a5f"><animateMotion dur="2s" repeatCount="indefinite" path="M 710 69 L 769 69"/></circle>
+
+        <g class="diag-box" id="rag-n3">
+          <rect x="774" y="34" width="238" height="70" rx="10" fill="rgba(30,58,95,0.11)" stroke="#1e3a5f" stroke-width="2.2"/>
+          <text x="893" y="63" text-anchor="middle" fill="#1e3a5f" font-size="14" font-weight="800">Vektör Veritabanı</text>
+          <text x="893" y="84" text-anchor="middle" fill="#4a4137" font-size="11.5">Anlama göre hızlı arama kütüphanesi</text>
+        </g>
+
+        <!-- Vertical Retrieve Connector from Vector DB down to Query Row -->
+        <path d="M 893 104 L 893 134 L 415 134 L 415 162" fill="none" stroke="#9a3f1d" stroke-width="2.5" class="flow-line" marker-end="url(#arrRust)"/>
+        <circle r="4.5" fill="#9a3f1d"><animateMotion dur="2.6s" repeatCount="indefinite" path="M 893 104 L 893 134 L 415 134 L 415 162"/></circle>
+        <rect x="572" y="121" width="176" height="22" rx="5" fill="#fcf9f2" stroke="#9a3f1d" stroke-width="1"/>
+        <text x="660" y="136" text-anchor="middle" fill="#9a3f1d" font-size="11.5" font-weight="800">En Yakın 3 Paragraf (Retrieve)</text>
+
+        <!-- Band 2: Online Query -->
+        <rect x="8" y="148" width="1024" height="122" rx="10" fill="rgba(154,63,29,0.05)" stroke="#9a3f1d" stroke-width="1.2"/>
+        <text x="22" y="167" fill="#9a3f1d" font-size="12" font-weight="800">AŞAMA 2 • CANLI SORGU (Kullanıcı Her Soru Sorduğunda Çalışır)</text>
+
+        <g class="diag-box" id="rag-q0">
+          <rect x="24" y="182" width="190" height="72" rx="8" fill="#faf6ee" stroke="#9a3f1d" stroke-width="2"/>
+          <text x="119" y="209" text-anchor="middle" fill="#1f1913" font-size="13.5" font-weight="800">1. Kullanıcı Sorusu</text>
+          <text x="119" y="229" text-anchor="middle" fill="#5b5144" font-size="11.5">"Devamsızlık sınırı kaç?"</text>
+          <text x="119" y="245" text-anchor="middle" fill="#9a3f1d" font-size="11">→ Vektöre çevrilir</text>
+        </g>
+
+        <path d="M 214 218 L 280 218" stroke="#9a3f1d" stroke-width="2.5" class="flow-line" marker-end="url(#arrRust)"/>
+        <circle r="4.5" fill="#9a3f1d"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 214 218 L 280 218"/></circle>
+
+        <g class="diag-box" id="rag-q1">
+          <rect x="285" y="182" width="248" height="72" rx="8" fill="#faf6ee" stroke="#9a3f1d" stroke-width="2"/>
+          <text x="409" y="209" text-anchor="middle" fill="#9a3f1d" font-size="13.5" font-weight="800">2. Zenginleştirilmiş Prompt</text>
+          <text x="409" y="229" text-anchor="middle" fill="#1f1913" font-size="11.5">Soru + Veritabanından Gelen Kanıtlar</text>
+          <text x="409" y="245" text-anchor="middle" fill="#5b5144" font-size="11">"Sadece şu maddeye bakarak yanıtla"</text>
+        </g>
+
+        <path d="M 533 218 L 598 218" stroke="#9a3f1d" stroke-width="2.5" class="flow-line" marker-end="url(#arrRust)"/>
+        <circle r="4.5" fill="#9a3f1d"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 533 218 L 598 218"/></circle>
+
+        <g class="diag-box" id="rag-q2">
+          <rect x="603" y="182" width="168" height="72" rx="8" fill="rgba(110,44,75,0.12)" stroke="#6e2c4b" stroke-width="2.2"/>
+          <text x="687" y="213" text-anchor="middle" fill="#6e2c4b" font-size="14.5" font-weight="800">3. LLM</text>
+          <text x="687" y="233" text-anchor="middle" fill="#4a4137" font-size="11.5">Kanıtı okur &amp; üretir</text>
+        </g>
+
+        <path d="M 771 218 L 828 218" stroke="#235c45" stroke-width="2.5" class="flow-line" marker-end="url(#arrGreen)"/>
+        <circle r="4.5" fill="#235c45"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 771 218 L 828 218"/></circle>
+
+        <g class="diag-box" id="rag-q3">
+          <rect x="833" y="182" width="182" height="72" rx="8" fill="rgba(35,92,69,0.13)" stroke="#235c45" stroke-width="2.2"/>
+          <text x="924" y="209" text-anchor="middle" fill="#235c45" font-size="13.5" font-weight="800">4. Kaynaklı Cevap</text>
+          <text x="924" y="229" text-anchor="middle" fill="#1f1913" font-size="11.5">"Madde 18'e göre %30"</text>
+          <text x="924" y="245" text-anchor="middle" fill="#235c45" font-size="11" font-weight="700">Halüsinasyon ↓</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="mini-trace">
+      <div id="ragTraceText"><strong>Özet:</strong> Belgeler 1 kez vektörlenip kütüphaneye konur; soru gelince sadece ilgili paragraflar çekilip LLM'in önüne açılır.</div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="seg-btn active" style="padding:5px 10px;font-size:12.5px" onclick="setRagStep(0, this)">1. Hazırlık</button>
+        <button class="seg-btn" style="padding:5px 10px;font-size:12.5px" onclick="setRagStep(1, this)">2. Vektör Arama</button>
+        <button class="seg-btn" style="padding:5px 10px;font-size:12.5px" onclick="setRagStep(2, this)">3. Bağlam + LLM</button>
+        <button class="seg-btn" style="padding:5px 10px;font-size:12.5px" onclick="setRagStep(3, this)">4. Kaynaklı Çıktı</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 23 (VISUAL + INTERACTIVE: RAG vs Fine-Tuning) -->
+  <section class="slide" data-speaker="4" data-title="Fine-Tuning ve RAG vs. Fine-Tuning"
+    data-notes="Çok karıştırılan iki kavram: RAG ve Fine-Tuning. İkisinin farkını görselden net görelim! Solda RAG var: Modelin beynine (ağırlıklarına) HİÇ dokunmuyoruz, kilitli duruyor; dışarıdan açık kitap gibi taze belgeleri veriyoruz. Sağda Fine-Tuning (özellikle LoRA) var: Bu sefer modelin beynine ince bir uzmanlık katmanı (adaptör) takıp özel veri setiyle eğitiyoruz. Yani sık değişen BİLGİ için RAG; yeni bir ÜSLUP, FORMAT veya MESLEKİ DİL öğretmek için Fine-Tuning! Şimdi alttaki 3 gerçek senaryoya tıklayıp bakalım hangisini seçmeliyiz.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4</span> <span>Görsel Karşılaştırma — Uzmanlaştırma</span></div>
+    <h2>Fine-Tuning vs. RAG: <span class="hl">Beyni Eğitmek mi, Kitap Vermek mi?</span></h2>
+
+    <div class="grid-2" style="margin-bottom:12px">
+      <div class="card card-sm">
+        <div class="badge">RAG — Dışarıdan Bilgi (Açık Kitap)</div>
+        <svg viewBox="0 0 460 112" width="100%" style="margin:4px 0 8px">
+          <rect x="6" y="18" width="136" height="74" rx="8" fill="rgba(30,58,95,0.10)" stroke="#1e3a5f" stroke-width="1.8"/>
+          <text x="74" y="48" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="800">Vektör DB</text>
+          <text x="74" y="68" text-anchor="middle" fill="#5b5144" font-size="11">Her gün güncellenir</text>
+          <path d="M 142 55 L 188 55" stroke="#1e3a5f" stroke-width="2.2" class="flow-line"/>
+          <rect x="192" y="14" width="142" height="82" rx="8" fill="#efe7d8" stroke="#7c7060" stroke-width="2"/>
+          <text x="263" y="47" text-anchor="middle" fill="#1f1913" font-size="13.5" font-weight="800">Sabit LLM 🔒</text>
+          <text x="263" y="67" text-anchor="middle" fill="#5b5144" font-size="11">Ağırlıklar değişmez</text>
+          <path d="M 334 55 L 368 55" stroke="#235c45" stroke-width="2.2" class="flow-line"/>
+          <rect x="372" y="24" width="82" height="62" rx="8" fill="rgba(35,92,69,0.13)" stroke="#235c45" stroke-width="1.8"/>
+          <text x="413" y="52" text-anchor="middle" fill="#235c45" font-size="12" font-weight="800">Taze</text>
+          <text x="413" y="68" text-anchor="middle" fill="#235c45" font-size="12" font-weight="800">Cevap</text>
+        </svg>
+        <p style="font-size:14.5px"><strong>Ne zaman?</strong> Bilgi sık değişiyorsa, kaynak göstermek şartsa, bütçe ve süre kısıtlıysa.</p>
+      </div>
+
+      <div class="card card-sm">
+        <div class="badge">Fine-Tuning (LoRA) — Modele Yeni Beceri</div>
+        <svg viewBox="0 0 460 112" width="100%" style="margin:4px 0 8px">
+          <rect x="6" y="18" width="136" height="74" rx="8" fill="rgba(154,63,29,0.10)" stroke="#9a3f1d" stroke-width="1.8"/>
+          <text x="74" y="48" text-anchor="middle" fill="#9a3f1d" font-size="13" font-weight="800">Özel Veri Seti</text>
+          <text x="74" y="68" text-anchor="middle" fill="#5b5144" font-size="11">Binlerce örnek diyalog</text>
+          <path d="M 142 55 L 188 55" stroke="#9a3f1d" stroke-width="2.2" class="flow-line"/>
+          <rect x="192" y="14" width="142" height="54" rx="8" fill="#efe7d8" stroke="#7c7060" stroke-width="1.8"/>
+          <text x="263" y="46" text-anchor="middle" fill="#1f1913" font-size="13" font-weight="800">Temel LLM</text>
+          <rect x="192" y="72" width="142" height="28" rx="6" fill="rgba(154,63,29,0.18)" stroke="#9a3f1d" stroke-width="2"/>
+          <text x="263" y="90" text-anchor="middle" fill="#9a3f1d" font-size="11.5" font-weight="800">+ LoRA Adaptör ⚙️</text>
+          <path d="M 334 55 L 368 55" stroke="#6e2c4b" stroke-width="2.2" class="flow-line"/>
+          <rect x="372" y="24" width="82" height="62" rx="8" fill="rgba(110,44,75,0.13)" stroke="#6e2c4b" stroke-width="1.8"/>
+          <text x="413" y="52" text-anchor="middle" fill="#6e2c4b" font-size="12" font-weight="800">Uzman</text>
+          <text x="413" y="68" text-anchor="middle" fill="#6e2c4b" font-size="12" font-weight="800">Üslup</text>
+        </svg>
+        <p style="font-size:14.5px"><strong>Ne zaman?</strong> Özel tıp/hukuk jargonu, katı çıktı formatı (JSON/SQL) veya davranış öğretilecekse.</p>
+      </div>
+    </div>
+
+    <div class="card card-accent" style="padding:14px 18px">
+      <div style="font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:8px">SENARYO SEÇ → DOĞRU YAKLAŞIMI GÖR:</div>
+      <div class="seg-controls" id="rfControls" style="margin-bottom:10px">
+        <button class="seg-btn active" onclick="setRF('pdf')">Üniversite Yönetmeliği Chatbotu</button>
+        <button class="seg-btn" onclick="setRF('style')">Tıbbi Rapor Formatında Yazan Asistan</button>
+        <button class="seg-btn" onclick="setRF('both')">Büyük Banka Hukuk &amp; Mevzuat Sistemi</button>
+      </div>
+      <div id="rfResult" style="font-size:15.5px;line-height:1.5;color:#1f1913">
+        <strong>Öneri: RAG ✅</strong> — Yönetmelikler her dönem değişebilir. PDF'leri vektör veritabanına koymak hem çok ucuzdur hem de madde numarasıyla kaynak verir.
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 24 (ANIMATED BRANCHING AI PIPELINE) -->
+  <section class="slide" data-speaker="4" data-title="AI Pipeline (Yapay Zeka Boru Hattı)"
+    data-notes="Peki 'AI Pipeline' yani Yapay Zeka Boru Hattı tam olarak nedir? Şöyle düşünün: ChatGPT'yi açıp tek kutuya her şeyi yazmak amatörlüktür. Gerçek bir şirket ürününde gelen her kullanıcı mesajı bir fabrika üretim bandına girer! Şemada akan noktaları izleyin: 1) Önce Güvenlik Filtresi kişisel veriyi gizler, zararlıysa direkt reddeder. 2) Router (Yönlendirici) soruya bakar: Basit bir 'kargo nerede?' sorusuysa ucuz/hızlı modele (hatta önbelleğe) yollar; karmaşıksa RAG + güçlü LLM hattına sokar! 3) En sonda Doğrulayıcı (Validator) formatı ve halüsinasyonu kontrol eder — bozuksa geri çevirir, temizse kullanıcıya teslim eder!">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4</span> <span>Hareketli Şema — Üretim Bandı</span></div>
+    <h2>AI Pipeline: <span class="hl">Girdiden Çıktıya Kontrollü Akış</span></h2>
+    <p class="subtitle" style="margin-bottom:12px">Tek bir dev prompt yerine, <strong>dallanan, filtrelenen ve her adımı denetlenen</strong> yazılım boru hattı:</p>
+
+    <div class="card card-accent" style="padding:10px 14px;margin-bottom:10px">
+      <svg viewBox="0 0 1040 245" width="100%" style="display:block;max-height:225px;margin:0 auto">
+        <defs>
+          <marker id="pArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1e3a5f"/></marker>
+          <marker id="pArrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a32a36"/></marker>
+          <marker id="pArrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#235c45"/></marker>
+          <marker id="pArrT" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#9a3f1d"/></marker>
+        </defs>
+
+        <!-- Step 1: Input & Guard -->
+        <rect x="12" y="88" width="142" height="68" rx="8" fill="#faf6ee" stroke="#1e3a5f" stroke-width="2"/>
+        <text x="83" y="114" text-anchor="middle" fill="#1f1913" font-size="13" font-weight="800">1. Girdi &amp; Filtre</text>
+        <text x="83" y="133" text-anchor="middle" fill="#5b5144" font-size="11">TC/PII Maskele</text>
+        <text x="83" y="148" text-anchor="middle" fill="#5b5144" font-size="11">Zararlı Kontrol</text>
+
+        <!-- Reject branch down -->
+        <path d="M 83 156 L 83 196" stroke="#a32a36" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#pArrR)"/>
+        <rect x="20" y="200" width="126" height="34" rx="6" fill="rgba(163,42,54,0.12)" stroke="#a32a36" stroke-width="1.5"/>
+        <text x="83" y="221" text-anchor="middle" fill="#a32a36" font-size="11.5" font-weight="800">Zararlıysa Reddet</text>
+
+        <!-- Flow 1 -> 2 -->
+        <path d="M 154 122 L 204 122" stroke="#1e3a5f" stroke-width="2.4" class="flow-line" marker-end="url(#pArr)"/>
+        <circle r="4.5" fill="#1e3a5f"><animateMotion dur="1.5s" repeatCount="indefinite" path="M 154 122 L 204 122"/></circle>
+
+        <!-- Step 2: Router -->
+        <rect x="209" y="86" width="150" height="72" rx="8" fill="rgba(154,63,29,0.11)" stroke="#9a3f1d" stroke-width="2.2"/>
+        <text x="284" y="114" text-anchor="middle" fill="#9a3f1d" font-size="13.5" font-weight="800">2. Yönlendirici</text>
+        <text x="284" y="133" text-anchor="middle" fill="#1f1913" font-size="11.5">(Router / Sınıflandırıcı)</text>
+        <text x="284" y="149" text-anchor="middle" fill="#5b5144" font-size="11">Basit mi, Karmaşık mı?</text>
+
+        <!-- Upper Fast Branch (Simple -> Cache/Small Model) -->
+        <path d="M 284 86 L 284 36 L 448 36" fill="none" stroke="#235c45" stroke-width="2" class="flow-line-slow" marker-end="url(#pArrG)"/>
+        <text x="366" y="28" text-anchor="middle" fill="#235c45" font-size="11" font-weight="700">Basit Soru (Ucuz Hat)</text>
+        <rect x="453" y="12" width="230" height="48" rx="8" fill="rgba(35,92,69,0.11)" stroke="#235c45" stroke-width="1.8"/>
+        <text x="568" y="34" text-anchor="middle" fill="#235c45" font-size="12.5" font-weight="800">Önbellek (Cache) / Küçük Model</text>
+        <text x="568" y="50" text-anchor="middle" fill="#4a4137" font-size="11">10× daha hızlı &amp; çok ucuz</text>
+        <path d="M 683 36 L 780 36 L 780 84" fill="none" stroke="#235c45" stroke-width="2" class="flow-line-slow" marker-end="url(#pArrG)"/>
+
+        <!-- Main Complex Branch: Router -> RAG -> LLM -->
+        <path d="M 359 122 L 406 122" stroke="#9a3f1d" stroke-width="2.4" class="flow-line" marker-end="url(#pArrT)"/>
+        <circle r="4.5" fill="#9a3f1d"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 359 122 L 406 122"/></circle>
+
+        <rect x="411" y="88" width="132" height="68" rx="8" fill="#faf6ee" stroke="#1e3a5f" stroke-width="2"/>
+        <text x="477" y="116" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="800">3. RAG &amp; Bağlam</text>
+        <text x="477" y="136" text-anchor="middle" fill="#5b5144" font-size="11">İlgili veriyi ekle</text>
+
+        <path d="M 543 122 L 580 122" stroke="#9a3f1d" stroke-width="2.4" class="flow-line" marker-end="url(#pArrT)"/>
+        <circle r="4.5" fill="#9a3f1d"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 543 122 L 580 122"/></circle>
+
+        <rect x="585" y="88" width="128" height="68" rx="8" fill="rgba(110,44,75,0.12)" stroke="#6e2c4b" stroke-width="2"/>
+        <text x="649" y="116" text-anchor="middle" fill="#6e2c4b" font-size="13.5" font-weight="800">4. Güçlü LLM</text>
+        <text x="649" y="136" text-anchor="middle" fill="#4a4137" font-size="11">Cevabı üret</text>
+
+        <path d="M 713 122 L 748 122" stroke="#9a3f1d" stroke-width="2.4" class="flow-line" marker-end="url(#pArrT)"/>
+        <circle r="4.5" fill="#9a3f1d"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 713 122 L 748 122"/></circle>
+
+        <!-- Step 5: Validator -->
+        <rect x="753" y="86" width="136" height="72" rx="8" fill="#faf6ee" stroke="#9a3f1d" stroke-width="2"/>
+        <text x="821" y="114" text-anchor="middle" fill="#1f1913" font-size="13" font-weight="800">5. Doğrulayıcı</text>
+        <text x="821" y="133" text-anchor="middle" fill="#5b5144" font-size="11">Format / Kaynak</text>
+        <text x="821" y="148" text-anchor="middle" fill="#5b5144" font-size="11">Güvenlik Kontrolü</text>
+
+        <!-- Retry loop back to LLM if invalid -->
+        <path d="M 821 158 L 821 206 L 649 206 L 649 160" fill="none" stroke="#a32a36" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#pArrR)"/>
+        <text x="735" y="224" text-anchor="middle" fill="#a32a36" font-size="11" font-weight="700">Hatalıysa Tekrar Üret (Retry)</text>
+
+        <!-- Final Output -->
+        <path d="M 889 122 L 924 122" stroke="#235c45" stroke-width="2.6" class="flow-line" marker-end="url(#pArrG)"/>
+        <circle r="4.5" fill="#235c45"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 889 122 L 924 122"/></circle>
+
+        <rect x="929" y="88" width="98" height="68" rx="8" fill="rgba(35,92,69,0.14)" stroke="#235c45" stroke-width="2.2"/>
+        <text x="978" y="118" text-anchor="middle" fill="#235c45" font-size="13" font-weight="800">6. Çıktı</text>
+        <text x="978" y="136" text-anchor="middle" fill="#1f1913" font-size="11">Güvenli Teslim</text>
+      </svg>
+    </div>
+
+    <div class="grid-3">
+      <div class="card card-sm"><h3>1. Hata Ayıklama (Debug)</h3><p style="font-size:14.5px">Sonuç kötüyse hangi adımın (RAG mı, LLM mi?) bozulduğunu nokta atışı görürsün.</p></div>
+      <div class="card card-sm"><h3>2. Maliyet Kontrolü</h3><p style="font-size:14.5px">Her soruyu en pahalı modele atmak yerine basit işleri ucuz/hızlı hattan geçirirsin.</p></div>
+      <div class="card card-sm"><h3>3. Güvenilirlik</h3><p style="font-size:14.5px">Giriş ve çıkışta kurallar olduğu için sistem sürpriz/hatalı çıktı üretmez.</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 25 (FULL END-TO-END ANIMATED & INTERACTIVE AI AGENT ARCHITECTURE) -->
+  <section class="slide" data-speaker="4" data-title="AI Agents: Girdiden Çıktıya Hareketli Mimari"
+    data-notes="Pipeline harika ama orada yol haritası önceden sabittir. Peki hedefi verip 'bunu kendin araştır, kod yaz, hata çıkarsa düzelt ve bitir' dediğimiz otonom işlerde ne oluyor? İşte AI AGENT! Bu şemada girdiden çıktıya her şeyin nereden nereye gittiğini canlı izliyoruz: Soldan hedef giriyor ('Satış CSV'sini analiz et, grafik çiz'). Merkezdeki Ajan Beyni (LLM) üstteki Hafıza ve Kurallara bakıp plan yapıyor, alttaki Araç Kutusundan Python'ı çağırıyor (Tool Call). Araç sonucu (Observation) geri geliyor — diyelim ki kodda eksik sütun hatası çıktı! Ajan durmuyor, KIRMIZI DÖNGÜ ile hatayı okuyup kodu düzeltiyor, tekrar çalıştırıyor ve ancak grafik kusursuz çıkınca sağdan Final Çıktıyı teslim ediyor! Aşağıdaki 4 adıma tıklayarak canlı izleyelim.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4</span> <span>Hareketli Şema — Girdiden Çıktıya Otonom Ajan</span></div>
+    <h2>AI Agents: <span class="hl">Girdiden Çıktıya Her Şey Nasıl Akar?</span></h2>
+
+    <div class="card card-accent" style="padding:12px 16px">
+      <svg id="agentSvg" viewBox="0 0 1050 296" width="100%" style="display:block">
+        <defs>
+          <marker id="aNavy" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1e3a5f"/></marker>
+          <marker id="aRust" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#9a3f1d"/></marker>
+          <marker id="aGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#235c45"/></marker>
+          <marker id="aRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a32a36"/></marker>
+        </defs>
+
+        <!-- LEFT: USER INPUT -->
+        <g class="diag-box" id="ag-in">
+          <rect x="10" y="96" width="180" height="96" rx="10" fill="#faf6ee" stroke="#1e3a5f" stroke-width="2.2"/>
+          <text x="100" y="122" text-anchor="middle" fill="#1e3a5f" font-size="13.5" font-weight="800">GİRDİ (Hedef)</text>
+          <text x="100" y="143" text-anchor="middle" fill="#1f1913" font-size="11.5">"satis.csv'yi analiz et,</text>
+          <text x="100" y="159" text-anchor="middle" fill="#1f1913" font-size="11.5">en iyi 3 ürünü grafikle"</text>
+          <text x="100" y="179" text-anchor="middle" fill="#5b5144" font-size="10.5">Kullanıcı sadece hedefi verir</text>
+        </g>
+
+        <!-- Input -> Brain -->
+        <path d="M 190 144 L 315 144" stroke="#1e3a5f" stroke-width="2.5" class="flow-line" marker-end="url(#aNavy)"/>
+        <circle r="4.5" fill="#1e3a5f"><animateMotion dur="1.8s" repeatCount="indefinite" path="M 190 144 L 315 144"/></circle>
+
+        <!-- TOP: MEMORY & RULES -->
+        <g class="diag-box" id="ag-mem">
+          <rect x="330" y="10" width="380" height="54" rx="8" fill="#efe7d8" stroke="#7c7060" stroke-width="1.8"/>
+          <text x="520" y="33" text-anchor="middle" fill="#1f1913" font-size="13" font-weight="800">Hafıza (Memory) &amp; Sistem Kuralları</text>
+          <text x="520" y="51" text-anchor="middle" fill="#5b5144" font-size="11">Önceki adımlar • Araç geçmişi • Görev kısıtları</text>
+        </g>
+        <!-- Bidirectional Memory <-> Brain -->
+        <path d="M 480 64 L 480 96" stroke="#7c7060" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#aNavy)"/>
+        <path d="M 560 96 L 560 64" stroke="#7c7060" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+        <!-- CENTER: AGENT BRAIN (LLM PLANNER) -->
+        <g class="diag-box" id="ag-brain">
+          <rect x="320" y="98" width="400" height="86" rx="12" fill="rgba(154,63,29,0.12)" stroke="#9a3f1d" stroke-width="2.5"/>
+          <text x="520" y="127" text-anchor="middle" fill="#9a3f1d" font-size="15.5" font-weight="800">AJAN BEYNİ (LLM — Akıl Yürütme)</text>
+          <text x="520" y="149" text-anchor="middle" fill="#1f1913" font-size="12">1. Planla → 2. Hangi aracı çağıracağına karar ver</text>
+          <text x="520" y="168" text-anchor="middle" fill="#5b5144" font-size="11.5">3. Çıktıyı incele: Görev bitti mi, yoksa düzeltip devam mı?</text>
+        </g>
+
+        <!-- DOWN ARROW: TOOL CALL -->
+        <path d="M 410 184 L 410 222" stroke="#9a3f1d" stroke-width="2.6" class="flow-line" marker-end="url(#aRust)"/>
+        <circle r="4.5" fill="#9a3f1d"><animateMotion dur="1.5s" repeatCount="indefinite" path="M 410 184 L 410 222"/></circle>
+        <text x="324" y="208" text-anchor="middle" fill="#9a3f1d" font-size="11.5" font-weight="800">Araç Çağrısı (Action)</text>
+
+        <!-- UP ARROW: OBSERVATION / ERROR LOOP -->
+        <path d="M 630 226 L 630 188" stroke="#a32a36" stroke-width="2.6" class="flow-line" marker-end="url(#aRed)"/>
+        <circle r="4.5" fill="#a32a36"><animateMotion dur="1.5s" repeatCount="indefinite" path="M 630 226 L 630 188"/></circle>
+        <text x="722" y="208" text-anchor="middle" fill="#a32a36" font-size="11.5" font-weight="800">Gözlem / Hata → Düzelt (Loop!)</text>
+
+        <!-- BOTTOM: TOOLBOX (4 CONCRETE TOOLS) -->
+        <g class="diag-box" id="ag-tools">
+          <rect x="250" y="226" width="540" height="62" rx="10" fill="#faf6ee" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="520" y="244" text-anchor="middle" fill="#1e3a5f" font-size="11.5" font-weight="800">ARAÇ KUTUSU (TOOLS — DIŞ DÜNYAYA AÇILAN ELLER)</text>
+          <rect x="266" y="252" width="118" height="27" rx="5" fill="#ebe2d2" stroke="#bfb095"/>
+          <text x="325" y="270" text-anchor="middle" fill="#1f1913" font-size="11.5" font-weight="700">🐍 Python / Kod</text>
+          <rect x="396" y="252" width="118" height="27" rx="5" fill="#ebe2d2" stroke="#bfb095"/>
+          <text x="455" y="270" text-anchor="middle" fill="#1f1913" font-size="11.5" font-weight="700">🌐 Web Arama</text>
+          <rect x="526" y="252" width="118" height="27" rx="5" fill="#ebe2d2" stroke="#bfb095"/>
+          <text x="585" y="270" text-anchor="middle" fill="#1f1913" font-size="11.5" font-weight="700">🗄️ SQL / Dosya</text>
+          <rect x="656" y="252" width="118" height="27" rx="5" fill="#ebe2d2" stroke="#bfb095"/>
+          <text x="715" y="270" text-anchor="middle" fill="#1f1913" font-size="11.5" font-weight="700">📧 API / Mail</text>
+        </g>
+
+        <!-- RIGHT: FINAL OUTPUT -->
+        <path d="M 720 144 L 845 144" stroke="#235c45" stroke-width="2.8" class="flow-line" marker-end="url(#aGreen)"/>
+        <circle r="4.5" fill="#235c45"><animateMotion dur="1.8s" repeatCount="indefinite" path="M 720 144 L 845 144"/></circle>
+        <text x="782" y="134" text-anchor="middle" fill="#235c45" font-size="11" font-weight="800">Hedef Tamam!</text>
+
+        <g class="diag-box" id="ag-out">
+          <rect x="850" y="96" width="188" height="96" rx="10" fill="rgba(35,92,69,0.13)" stroke="#235c45" stroke-width="2.2"/>
+          <text x="944" y="122" text-anchor="middle" fill="#235c45" font-size="13.5" font-weight="800">FİNAL ÇIKTI</text>
+          <text x="944" y="143" text-anchor="middle" fill="#1f1913" font-size="11.5">✅ Temizlenmiş analiz</text>
+          <text x="944" y="160" text-anchor="middle" fill="#1f1913" font-size="11.5">📊 Hazır grafik.png</text>
+          <text x="944" y="177" text-anchor="middle" fill="#235c45" font-size="11" font-weight="700">Doğrulanmış rapor</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="mini-trace">
+      <div id="agentTraceText"><strong>Canlı İzleme (Adım 1):</strong> Kullanıcı hedefi girer → Ajan Beyni plan yapar: <em>"Önce Python aracıyla satis.csv dosyasını okuyayım."</em></div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="seg-btn active" style="padding:5px 10px;font-size:12.5px" onclick="setAgentStep(0, this)">1. Planla</button>
+        <button class="seg-btn" style="padding:5px 10px;font-size:12.5px" onclick="setAgentStep(1, this)">2. Araç Çağır</button>
+        <button class="seg-btn" style="padding:5px 10px;font-size:12.5px" onclick="setAgentStep(2, this)">3. Hata &amp; Düzelt</button>
+        <button class="seg-btn" style="padding:5px 10px;font-size:12.5px" onclick="setAgentStep(3, this)">4. Teslim Et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 24 -->
+  <section class="slide" data-speaker="4" data-title="Jev & Karar Modelleri (System 1 vs. System 2)"
+    data-notes="Şimdi çok taze, 2026'nın en heyecan verici yeniliklerinden birine geliyoruz: JEV! Problem şu: Bir ajan çalışırken onlarca küçük karar verir: 'Bu istek acil mi?', 'Hangi aracı çağırayım?', 'Bu çıktı güvenli mi?'. Bunların hepsi için dev bir LLM'i kelime kelime konuşturmak aşırı yavaş ve pahalıdır. Eylül 2026'da TypeSafe AI (eski OpenAI araştırmacısı Diogo Almeida) Jev'i duyurdu. Jev sohbet ETMEZ, metin ÜRETMEZ! Daniel Kahneman'ın 'System 1' (hızlı sezgi) kavramı gibi, tek paralel geçişte ~100 milisaniyede kalibre edilmiş olasılık ve tipli karar verir. Üstelik 2. arkadaşımızın anlattığı Pekiştirmeli Öğrenme'nin özel bir türü olan RLCD ile eğitilmiştir!">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4</span> <span>2026'nın Yeni Paradigması</span></div>
+    <h2>Jev &amp; Karar Modelleri: <span class="hl">System 1 vs. System 2</span></h2>
+    <p class="subtitle">Her karar için sohbet eden dev bir LLM çağırmak zorunda değiliz — <strong>metin üretmeyen, karar üreten</strong> yeni nesil modeller.</p>
+    <div class="grid-2">
+      <div class="card card-accent">
+        <div class="badge">Jev (TypeSafe AI • 2026) — "System 1"</div>
+        <h3>Hızlı, Kalibre Karar Modeli</h3>
+        <ul>
+          <li><strong>Otoregresif değil:</strong> Kelime kelime metin üretmez, sohbet etmez.</li>
+          <li><strong>Tek paralel geçiş:</strong> Durumu + tipli soruları (Seçenek, Skor, Evet/Hayır) alır, <strong>~70–500 ms</strong> içinde yapısal karar ve <strong>dürüst güven skoru</strong> döndürür.</li>
+          <li><strong>RLCD Eğitimi:</strong> <em>Reinforcement Learning for Calibrated Decisions</em> (%90 eminim diyorsa gerçekten %90 doğrudur!).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">Geleneksel LLM — "System 2"</div>
+        <h3>Derin Akıl Yürütme &amp; Üretim</h3>
+        <ul>
+          <li><strong>Otoregresif:</strong> Token token düşünür, yazar, kodlar, özetler.</li>
+          <li><strong>Daha yavaş &amp; pahalı:</strong> Basit yönlendirme veya sınıflandırmada JSON parse etme derdi ve gecikme yaratır.</li>
+          <li><strong>Hibrit Kazanç:</strong> Yönlendirme (routing), skorlama ve güvenlik kontrolünü <strong>Jev</strong> yapar; karmaşık akıl yürütme ve yanıtı <strong>LLM</strong> üretir!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 25 -->
+  <section class="slide" data-speaker="4" data-title="Agent Harness (Ajan İskeleti / Koşum Takımı)"
+    data-notes="Şimdi 2026'da mühendislerin dilinden düşmeyen o kavrama geldik: AGENT HARNESS! Bunu bir arabaya benzetin: LLM arabanın MOTORUDUR. Ama sadece motoru yere koyarsanız bir yere gidemezsiniz! Şasi, direksiyon, fren, güvenlik kemeri ve göstergeler lazımdır. İşte Agent Harness tam olarak budur: Modeli gerçek dünyaya güvenle bağlayan, hafızasını yöneten, araçları güvenli bir kutuda (sandbox) çalıştıran, hata çıkınca toparlayan ve sınırları (guardrails) koyan işletim katmanı! Bugün aynı modeli kullanan iki uygulamadan biri harika diğeri berbat çalışıyorsa farkı yaratan şey HARNESS'tır.">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4</span> <span>Sistem Omurgası</span></div>
+    <h2>Agent Harness: <span class="hl">Motor Yetmez, Şasi Lazım!</span></h2>
+    <div class="grid-60-40">
+      <div class="card">
+        <h3>Harness Neleri Yönetir?</h3>
+        <ul>
+          <li><strong>Bağlam &amp; Hafıza Yönetimi:</strong> Modelin hafızası dolduğunda neyi özetleyeceği, hangi bilgiyi tutacağı.</li>
+          <li><strong>Güvenli Araç Yürütme (Sandbox):</strong> Ajan kod veya komut çalıştırırken sisteme zarar vermesini engelleme.</li>
+          <li><strong>Hata Kurtarma &amp; Döngü Kontrolü:</strong> Ajan sonsuz döngüye girerse durdurma, başarısız araç çağrısını yönetme.</li>
+          <li><strong>Guardrails (Güvenlik Sınırları):</strong> Yetkisiz veri erişimi veya tehlikeli eylemleri bloklama (Jev gibi hızlı karar modelleriyle!).</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="text-align:center">
+        <svg viewBox="0 0 320 250" width="100%">
+          <!-- Outer: Harness -->
+          <rect x="16" y="14" width="288" height="222" rx="20" fill="rgba(154,63,29,0.06)" stroke="#9a3f1d" stroke-width="2.5"/>
+          <text x="160" y="38" text-anchor="middle" fill="#9a3f1d" font-size="13.5" font-weight="800">AGENT HARNESS (İskelet &amp; Güvenlik)</text>
+          <!-- Middle: Tools + Memory + Guardrails -->
+          <rect x="36" y="54" width="248" height="164" rx="14" fill="rgba(30,58,95,0.08)" stroke="#1e3a5f" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="160" y="76" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="700">Sandbox • Hafıza • Guardrails • Retry</text>
+          <!-- Core: LLM -->
+          <rect x="78" y="102" width="164" height="84" rx="14" fill="rgba(110,44,75,0.13)" stroke="#6e2c4b" stroke-width="2.5"/>
+          <text x="160" y="138" text-anchor="middle" fill="#1f1913" font-size="16" font-weight="800">LLM (Motor)</text>
+          <text x="160" y="160" text-anchor="middle" fill="#4a4137" font-size="12">Akıl Yürütme &amp; Plan</text>
+        </svg>
+        <p style="font-size:13.5px;color:#1f1913;margin-top:4px"><em>"Aynı model, farklı Harness = Bambaşka kalite."</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 26 -->
+  <section class="slide" data-speaker="4" data-title="Evals & Benchmarks: Ölçemediğini Geliştiremezsin"
+    data-notes="Peki bütün bu RAG, Pipeline, Agent, Harness sistemini kurduk — gerçekten iyi çalışıyor mu, yoksa arada saçmalıyor mu? 2. arkadaşımızın anlattığı Test Seti ve Overfitting fikrinin modern AI dünyasındaki karşılığı: BENCHMARKS ve EVALS! Benchmark, modellerin girdiği genel YKS/KPSS sınavları gibidir (kodlama, matematik skorları) ama modeller bunları ezberleyebilir! Evals ise SENİN kendi sistemin için hazırladığın gerçek hayat sınavlarıdır: Doğru belgeyi buldu mu, halüsinasyon var mı, kaç milisaniye sürdü, maliyeti ne?">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4</span> <span>Kalite ve Ölçümleme</span></div>
+    <h2>Evals &amp; Benchmarks: <span class="hl">Ölçemediğini Geliştiremezsin</span></h2>
+    <p class="subtitle">Klasik ML'deki <em>Test Seti</em> mantığının modern AI sistemlerindeki karşılığı:</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="badge">Benchmarks (Genel Karne)</div>
+        <h3>Modelleri Kıyaslama Sınavları</h3>
+        <ul>
+          <li>Tüm modellerin girdiği standart testler (kodlama, matematik, muhakeme).</li>
+          <li><strong>Risk — Veri Kirlenmesi (Contamination):</strong> Tıpkı 2. bölümdeki <em>Overfitting</em> gibi, model sınav sorularını eğitimde gördüyse skoru şişebilir!</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <div class="badge">Evals (Senin Sisteminin Testi)</div>
+        <h3>Gerçek Kullanımda Sürekli Ölçüm</h3>
+        <ul>
+          <li>Kendi RAG/Agent sistemini yüzlerce gerçek senaryo ile otomatik test etmek.</li>
+          <li><strong>Neyi ölçer?</strong> Doğruluk, halüsinasyon oranı, araç seçimi, gecikme (ms) ve maliyet ($).</li>
+          <li><strong>LLM-as-a-Judge &amp; Jev:</strong> Çıktıları otomatik puanlayan değerlendirici modeller.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="analogy-box">
+      <strong>Altın Kural:</strong> Evals olmadan prompt veya model değiştirmek, gözü kapalı araba sürmek gibidir — <em>"bence daha iyi oldu"</em> hissiyatı mühendislik değildir.
+    </div>
+  </section>
+
+  <!-- SLIDE 27 -->
+  <section class="slide" data-speaker="4" data-title="Context Engineering (Bağlam Mühendisliği)"
+    data-notes="Son bir güncel kavramı da eklemeden geçmeyelim: Context Engineering (Bağlam Mühendisliği). Eskiden herkes 'en iyi sihirli prompt nasıl yazılır?' diye konuşuyordu. Bugün anladık ki mesele süslü cümle kurmak değil; modelin sınırlı bağlam penceresine (Context Window) DOĞRU ZAMANDA, DOĞRU BİLGİYİ (RAG), DOĞRU GEÇMİŞİ (Hafıza) ve DOĞRU ARAÇ ÇIKTILARINI temizce yerleştirebilmek. Çöp bağlam verirsen en iyi model bile saçmalar!">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4</span> <span>Güncel Ekstra Kavram</span></div>
+    <h2>Prompt Engineering'den <span class="hl">Context Engineering</span>'e</h2>
+    <p class="subtitle">Mesele sihirli kelimeler yazmak değil; modelin karar anında <strong>tam olarak neyi gördüğünü</strong> tasarlamaktır.</p>
+    <div class="grid-4">
+      <div class="card card-sm">
+        <div class="badge">1. Sistem Kuralları</div>
+        <h3>Rol &amp; Sınırlar</h3>
+        <p style="font-size:14.5px">Modelin kimliği, tonu ve asla yapmaması gerekenler.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="badge">2. RAG Bilgisi</div>
+        <h3>Taze Kanıtlar</h3>
+        <p style="font-size:14.5px">Sadece ilgili doküman parçaları — gereksiz gürültü olmadan.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="badge">3. Hafıza</div>
+        <h3>Özetlenmiş Geçmiş</h3>
+        <p style="font-size:14.5px">Kullanıcının önceki tercihleri ve sohbet özeti.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="badge">4. Araç Çıktıları</div>
+        <h3>Gözlem Verisi</h3>
+        <p style="font-size:14.5px">Veritabanı, kod veya API'den dönen temiz sonuçlar.</p>
+      </div>
+    </div>
+    <div class="analogy-box">
+      <strong>Veri Bilimi Bağlantısı:</strong> 1. bölümdeki <em>"Garbage In, Garbage Out"</em> kuralı 2026'da <strong>"Garbage Context In, Garbage Answer Out"</strong> oldu!
+    </div>
+  </section>
+
+  <!-- SLIDE 28 (INTERACTIVE: Full Modern AI Architecture Simulator) -->
+  <section class="slide" data-speaker="4" data-title="İnteraktif Büyük Resim: Hepsi Bir Arada!"
+    data-notes="Şimdi anlattığım bütün parçaların tek bir gerçek senaryoda nasıl bir arada çalıştığını canlı görelim! Örnek: Bir üniversite öğrencisi sisteme 'Bu dönem Veri Bilimi dersinden 4 hafta devamsızlığım var, kalır mıyım ve danışmanıma mazeret taslağı hazırlar mısın?' diye soruyor. Aşağıdaki 6 kutuya sırayla tıklayalım (veya 'Sonraki Adım'a basalım) ve isteğin Jev → RAG/Pipeline → Agent/LLM → Harness → Evals katmanlarından nasıl geçtiğini görelim!">
+    <div class="eyebrow"><span class="pill">Ertu • Bölüm 4</span> <span>İnteraktif Mimari Simülatörü</span></div>
+    <h2>Büyük Resim: <span class="hl">Tüm Parçalar Nasıl Birleşir?</span></h2>
+    <p style="margin-bottom:8px;font-size:15.5px">Senaryo: <em>"Veri Bilimi dersinde 4 hafta devamsızlığım var; kalır mıyım? Danışmanıma mazeret maili taslağı hazırla."</em></p>
+
+    <div class="sim-pipeline" id="simPipeline">
+      <div class="sim-step active" onclick="setSimStep(0)">
+        <div class="sim-num">ADIM 1</div>
+        <div class="sim-label">İstek &amp; Pipeline</div>
+        <div class="sim-sub">Giriş Kapısı</div>
+      </div>
+      <div class="sim-step" onclick="setSimStep(1)">
+        <div class="sim-num">ADIM 2</div>
+        <div class="sim-label">Jev (System 1)</div>
+        <div class="sim-sub">Hızlı Karar &amp; Rota</div>
+      </div>
+      <div class="sim-step" onclick="setSimStep(2)">
+        <div class="sim-num">ADIM 3</div>
+        <div class="sim-label">RAG &amp; Context</div>
+        <div class="sim-sub">Açık Kitap Arama</div>
+      </div>
+      <div class="sim-step" onclick="setSimStep(3)">
+        <div class="sim-num">ADIM 4</div>
+        <div class="sim-label">Agent + LLM</div>
+        <div class="sim-sub">Plan &amp; Araç</div>
+      </div>
+      <div class="sim-step" onclick="setSimStep(4)">
+        <div class="sim-num">ADIM 5</div>
+        <div class="sim-label">Agent Harness</div>
+        <div class="sim-sub">Güvenlik &amp; Kontrol</div>
+      </div>
+      <div class="sim-step" onclick="setSimStep(5)">
+        <div class="sim-num">ADIM 6</div>
+        <div class="sim-label">Evals</div>
+        <div class="sim-sub">Kalite Ölçümü</div>
+      </div>
+    </div>
+
+    <div class="card card-accent" style="display:flex;justify-content:space-between;align-items:center;gap:20px">
+      <div style="flex:1">
+        <div class="badge" id="simBadge">Adım 1 / 6 — Pipeline Girişi</div>
+        <h3 id="simTitle">İstek Karşılanır ve Temizlenir</h3>
+        <p id="simDesc" style="margin-bottom:8px">Kullanıcının mesajı AI Pipeline'a girer. Kişisel veri (TC kimlik vb.) maskelenir ve istek standart bir durum (state) objesine dönüştürülür.</p>
+        <div style="font-family:ui-monospace,monospace;font-size:13.5px;color:var(--s4);background:#ebe2d2;border:1px solid #d5c8b2;padding:9px 12px;border-radius:8px" id="simCode">
+          State = { user: "1. Sınıf", intent: "unknown", pii_clean: true }
+        </div>
+      </div>
+      <button class="nav-btn" style="white-space:nowrap;background:var(--s4);color:#faf6ee;border-color:var(--s4)" onclick="nextSimStep()">Sonraki Adım →</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 29 -->
+  <section class="slide" data-speaker="4" data-title="Kapanış: 1950'den 2026'ya & Veri Bilimi"
+    data-notes="Kapanışa geldik! 1950'de Alan Turing ve 1959'da 10 TL'nin arkasındaki Cahit Arf 'Makine düşünebilir mi?' diye sormuştu. Bugün 2026'da makineler sadece tahmin etmiyor; RAG ile araştırıyor, Jev gibi karar modelleriyle milisaniyede yön veriyor, Agent ve Harness'lar sayesinde araç kullanıp iş bitiriyor, Evals ile ölçülüyor. Ve unutmayın: Veri Bilimi ve Analitiği 1. sınıf olarak çok doğru bir yerdeyiz — çünkü bu dev sistemlerin tamamı hâlâ TEMİZ VERİ ve İYİ ANALİTİK üzerinde yükseliyor. Dinlediğiniz için teşekkürler, sorularınız varsa alabiliriz!">
+    <div class="eyebrow"><span class="pill">Ertu • Kapanış</span> <span>1950 → 2026</span></div>
+    <h1>Turing ve Cahit Arf'ın Sorusundan<br><span class="hl">Bugünün Akıllı Sistemlerine</span></h1>
+    <div class="grid-3" style="margin:20px 0">
+      <div class="card card-sm">
+        <div class="badge">Geçmiş (1950–2010)</div>
+        <h3>Kurallar &amp; Klasik ML</h3>
+        <p style="font-size:15px">Veriden desen bulma, regresyon, sınıflandırma, ilk sinir ağları.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="badge">Kırılma (2012–2024)</div>
+        <h3>Derin Öğrenme &amp; LLM</h3>
+        <p style="font-size:15px">Görüntü anlama, Transformer ve metin/kod üreten dev modeller.</p>
+      </div>
+      <div class="card card-sm card-accent">
+        <div class="badge">Bugün (2026)</div>
+        <h3>AI Mühendisliği</h3>
+        <p style="font-size:15px">RAG, Fine-Tuning, Pipeline, Agent, Jev, Harness, Context &amp; Evals.</p>
+      </div>
+    </div>
+    <div class="analogy-box" style="font-size:18px;text-align:center">
+      <strong>Veri Bilimi 1. Sınıfa Mesaj:</strong> Modeller her ay değişir, ama <strong>veriyi anlama, problem tanımlama ve ölçme (analitik)</strong> becerisi her çağın temelidir.
+    </div>
+    <p style="text-align:center;margin-top:20px;font-size:20px;font-weight:700;color:#1f1913">Dinlediğiniz için teşekkürler! Sorularınızı alabiliriz. 🙌</p>
+  </section>
+
+</main>
+
+<!-- Speaker Notes Drawer -->
+<aside class="notes-drawer" id="notesDrawer">
+  <div class="notes-header">
+    <span class="notes-title" id="notesLabel">Konuşmacı Notu</span>
+    <button class="icon-btn" style="padding:4px 10px;font-size:12px" onclick="toggleNotes()">Kapat (N)</button>
+  </div>
+  <div class="notes-body" id="notesBody"></div>
+</aside>
+
+<!-- Bottom Bar -->
+<footer class="bottombar">
+  <div class="nav-group">
+    <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Önceki</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Sonraki →</button>
+  </div>
+  <div class="shortcuts-hint">
+    <kbd>←</kbd> <kbd>→</kbd> veya <kbd>Space</kbd> Geçiş &nbsp;•&nbsp;
+    <kbd>N</kbd> Konuşmacı Notları &nbsp;•&nbsp;
+    <kbd>G</kbd> Tüm Slaytlar &nbsp;•&nbsp;
+    <kbd>F</kbd> Tam Ekran
+  </div>
+  <div id="speakerBadge" style="font-size:13.5px;font-weight:700;color:var(--accent)">Ertu — Bölüm 1</div>
+</footer>
+
+<!-- Overview Grid Modal -->
+<div class="grid-modal" id="gridModal">
+  <div class="grid-modal-head">
+    <h2 style="margin:0">Tüm Slaytlar (4 Bölüm • 31 Slayt)</h2>
+    <button class="icon-btn" onclick="toggleGrid()">Kapat (Esc)</button>
+  </div>
+  <div id="gridContent"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const totalSlides = slides.length;
+  let current = 0;
+
+  const speakerColors = {
+    '1': 'var(--s1)',
+    '2': 'var(--s2)',
+    '3': 'var(--s3)',
+    '4': 'var(--s4)'
+  };
+  const speakerNames = {
+    '1': 'Ertu (Bölüm 1) — Tarihçe, Devrimler & Veri',
+    '2': 'Yasemin (Bölüm 2) — Öğrenme Türleri & Değerlendirme',
+    '3': 'Neslihan (Bölüm 3) — Derin Öğrenme & LLM Devrimi',
+    '4': 'Ertu (Bölüm 4) — Modern AI Sistemleri (Final)'
+  };
+
+  function renderSlide(idx) {
+    if (idx < 0 || idx >= totalSlides) return;
+    current = idx;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+
+    const activeSlide = slides[current];
+    const sp = activeSlide.dataset.speaker;
+
+    document.documentElement.style.setProperty('--accent', speakerColors[sp]);
+    document.getElementById('slideCounter').textContent = `${current + 1} / ${totalSlides}`;
+    document.getElementById('progressFill').style.width = `${((current + 1) / totalSlides) * 100}%`;
+    document.getElementById('speakerBadge').textContent = speakerNames[sp];
+
+    document.querySelectorAll('.speaker-tab').forEach(tab => {
+      tab.classList.toggle('active', tab.dataset.speaker === sp);
+    });
+
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === totalSlides - 1;
+
+    // Update speaker notes
+    document.getElementById('notesLabel').textContent = `${speakerNames[sp]} • Slayt ${current + 1}`;
+    document.getElementById('notesBody').textContent = activeSlide.dataset.notes || '';
+  }
+
+  function nextSlide() { if (current < totalSlides - 1) renderSlide(current + 1); }
+  function prevSlide() { if (current > 0) renderSlide(current - 1); }
+
+  function jumpToSpeaker(spNum) {
+    const idx = slides.findIndex(s => s.dataset.speaker === String(spNum));
+    if (idx !== -1) renderSlide(idx);
+  }
+
+  function toggleNotes() {
+    const drawer = document.getElementById('notesDrawer');
+    const btn = document.getElementById('notesBtn');
+    const isOpen = drawer.classList.toggle('open');
+    btn.classList.toggle('active', isOpen);
+  }
+
+  function toggleGrid() {
+    const modal = document.getElementById('gridModal');
+    const isOpen = modal.classList.toggle('open');
+    if (isOpen) buildGrid();
+  }
+
+  function buildGrid() {
+    const container = document.getElementById('gridContent');
+    container.innerHTML = '';
+    ['1', '2', '3', '4'].forEach(sp => {
+      const group = document.createElement('div');
+      group.className = 'overview-group';
+      group.innerHTML = `<div class="overview-group-title" style="color:${speakerColors[sp]}">${speakerNames[sp]}</div>`;
+      const cards = document.createElement('div');
+      cards.className = 'overview-cards';
+      slides.forEach((s, i) => {
+        if (s.dataset.speaker !== sp) return;
+        const card = document.createElement('div');
+        card.className = 'ov-card' + (i === current ? ' current' : '');
+        card.innerHTML = `<div class="ov-num">Slayt ${i + 1}</div><div class="ov-title">${s.dataset.title}</div>`;
+        card.onclick = () => { renderSlide(i); toggleGrid(); };
+        cards.appendChild(card);
+      });
+      group.appendChild(cards);
+      container.appendChild(group);
+    });
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    const gridOpen = document.getElementById('gridModal').classList.contains('open');
+    if (e.key === 'Escape' && gridOpen) { toggleGrid(); return; }
+    if (gridOpen) return;
+
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault(); nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); prevSlide();
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'g') {
+      toggleGrid();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  // Interactive Slide 12: Overfitting / Underfitting
+  const fitData = {
+    under: {
+      path: 'M 55 128 L 380 120',
+      color: '#a32a36',
+      badge: 'Yetersiz Öğrenme',
+      title: 'Model Çok Basit Kaldı (Underfitting)',
+      desc: 'Verideki eğriyi hiç yakalayamadı. Hem eğitim setinde hem test setinde başarısızdır.',
+      analogy: '<strong>Öğrenci Analojisi:</strong> Sınava neredeyse hiç çalışmamış öğrenci — eski soruyu da yeniyi de yapamaz.'
+    },
+    good: {
+      path: 'M 55 170 Q 215 15 380 165',
+      color: '#235c45',
+      badge: 'İdeal Durum',
+      title: 'Genelleme Başarısı Yüksek',
+      desc: 'Model verideki asıl örüntüyü yakaladı. Hem eğitim setinde hem de daha önce görmediği test verisinde tutarlı sonuç verir.',
+      analogy: '<strong>Öğrenci Analojisi:</strong> Konunun mantığını kavrayan öğrenci — sınavda farklı soru gelince de çözer.'
+    },
+    over: {
+      path: 'M 65 165 L 105 135 L 145 95 L 190 70 L 240 64 L 290 88 L 335 128 L 375 162',
+      color: '#9a3f1d',
+      badge: 'Ezberleme (Overfitting)',
+      title: 'Gürültüyü Bile Ezberledi!',
+      desc: 'Eğitim noktalarının tamamından milimetrik geçer (%99 eğitim başarısı) ama yeni gelen test verisinde ciddi hata yapar.',
+      analogy: '<strong>Öğrenci Analojisi:</strong> Sadece geçmiş yılın sorularını şıklarıyla ezberleyen öğrenci — rakamlar değişince çuvallar.'
+    }
+  };
+
+  function setFitMode(mode) {
+    const d = fitData[mode];
+    const pathEl = document.getElementById('fitPath');
+    pathEl.setAttribute('d', d.path);
+    pathEl.setAttribute('stroke', d.color);
+    document.getElementById('fitBadge').textContent = d.badge;
+    document.getElementById('fitTitle').textContent = d.title;
+    document.getElementById('fitDesc').textContent = d.desc;
+    document.getElementById('fitAnalogy').innerHTML = d.analogy;
+
+    const btns = document.querySelectorAll('#fitControls .seg-btn');
+    btns.forEach((b, i) => {
+      const m = ['under', 'good', 'over'][i];
+      b.classList.toggle('active', m === mode);
+    });
+  }
+
+  // Interactive Slide 21: RAG vs Fine-Tuning
+  const rfData = {
+    pdf: '<strong>Öneri: RAG ✅</strong> — Yönetmelikler her dönem değişebilir. PDF\'leri vektör veritabanına koymak hem çok ucuzdur hem de madde numarasıyla kaynak verir.',
+    style: '<strong>Öneri: Fine-Tuning ✅</strong> — Burada sorun bilgi eksikliği değil; modelin her seferinde doktor üslubuyla ve katı rapor şablonuyla yazmayı içselleştirmesidir.',
+    both: '<strong>Öneri: Fine-Tuning + RAG ✅</strong> — Fine-Tuning ile hukuk dili ve muhakeme formatı öğretilir; RAG ile her gün değişen güncel kanun ve kararlar sisteme anlık çekilir.'
+  };
+  function setRF(key) {
+    document.getElementById('rfResult').innerHTML = rfData[key];
+    const btns = document.querySelectorAll('#rfControls .seg-btn');
+    btns.forEach((b, i) => b.classList.toggle('active', ['pdf', 'style', 'both'][i] === key));
+  }
+
+  // Interactive Slide 28: Full Modern AI Simulator
+  const simSteps = [
+    {
+      badge: 'Adım 1 / 6 — Pipeline Girişi',
+      title: 'İstek Karşılanır ve Temizlenir',
+      desc: 'Kullanıcının mesajı AI Pipeline\'a girer. Kişisel veri (TC kimlik, öğrenci no vb.) maskelenir ve istek standart bir durum (state) objesine dönüştürülür.',
+      code: 'State = { user: "1. Sınıf", task: "devamsızlık + mail", pii_clean: true }'
+    },
+    {
+      badge: 'Adım 2 / 6 — Jev (System 1 Karar Modeli)',
+      title: '110 ms İçinde Sınıflandırma, Yönlendirme ve Guardrail',
+      desc: 'Ağır bir LLM çağırmak yerine Jev tek paralel geçişte karar verir: İstek güvenli mi? Hangi akışa gitmeli? Gerçekten araç (RAG + Mail Taslağı) gerekiyor mu?',
+      code: 'Jev → { safe: 0.99, route: "academic_agent", need_rag: 0.96 } (110 ms)'
+    },
+    {
+      badge: 'Adım 3 / 6 — RAG & Context Engineering',
+      title: 'Güncel Yönetmelikten İlgili Madde Getirilir',
+      desc: 'Vektör veritabanında arama yapılır ve sadece "Devamsızlık Sınırı (%30 — 14 haftada max 4 hafta)" maddesi çekilip temiz bağlam penceresine yerleştirilir.',
+      code: 'RAG_Context = ["Madde 18: Teorik derslerde %70 devam zorunludur (14 hafta → 4.2 hafta)."]'
+    },
+    {
+      badge: 'Adım 4 / 6 — Agent + LLM (System 2)',
+      title: 'Akıl Yürütme, Hesaplama ve Araç Çağrısı',
+      desc: 'LLM bağlamı okur, 4 haftanın sınırda olduğunu hesaplar, "mail_taslagi_olustur" aracını çağırarak resmi ve kibar bir danışman maili taslağı hazırlar.',
+      code: 'Agent_Action → calc_attendance(4, 14) → draft_email(to="Danışman", tone="resmi")'
+    },
+    {
+      badge: 'Adım 5 / 6 — Agent Harness (Güvenlik & Kontrol)',
+      title: 'İzinsiz Eylem Engellenir, Çıktı Doğrulanır',
+      desc: 'Harness, ajanın maili öğrenci onayı olmadan doğrudan göndermesini engeller (Sandbox & Guardrail); sadece taslak olarak sunar ve kaynak maddeyi ekler.',
+      code: 'Harness_Policy: send_email=BLOCKED (require_user_confirm) | show_draft=ALLOW'
+    },
+    {
+      badge: 'Adım 6 / 6 — Evals (Sürekli Ölçüm)',
+      title: 'Yanıt Arka Planda Puanlanır ve İzlenir',
+      desc: 'Eval sistemi kaydı değerlendirir: Yönetmelik maddesi doğru mu? Halüsinasyon 0 mı? Toplam gecikme ve maliyet hedefin altında mı?',
+      code: 'Eval_Score → { accuracy: 1.0, hallucination: 0.0, latency: "1.4s", cost: "$0.002" }'
+    }
+  ];
+  let simIdx = 0;
+  function setSimStep(i) {
+    simIdx = i;
+    const s = simSteps[i];
+    document.getElementById('simBadge').textContent = s.badge;
+    document.getElementById('simTitle').textContent = s.title;
+    document.getElementById('simDesc').textContent = s.desc;
+    document.getElementById('simCode').textContent = s.code;
+    document.querySelectorAll('#simPipeline .sim-step').forEach((el, idx) => {
+      el.classList.toggle('active', idx === i);
+    });
+  }
+  function nextSimStep() {
+    setSimStep((simIdx + 1) % simSteps.length);
+  }
+
+  // Interactive Slide 22: RAG Step Highlighter
+  const ragSteps = [
+    { ids: ['rag-n0','rag-n1','rag-n2','rag-n3'], text: '<strong>1. Hazırlık (İndeksleme):</strong> PDF ve dokümanlar küçük parçalara (chunk) bölünür, Embedding modeliyle sayı vektörüne çevrilip Vektör Veritabanına kaydedilir.' },
+    { ids: ['rag-n3','rag-q0'], text: '<strong>2. Vektör Arama (Retrieve):</strong> Kullanıcının sorusu da vektöre çevrilir; veritabanında anlamca en yakın 3 paragraf milisaniyeler içinde bulunur.' },
+    { ids: ['rag-q1','rag-q2'], text: '<strong>3. Bağlam + LLM:</strong> Soru ile bulunan kanıt paragrafları tek bir promptta birleştirilir ve LLM\'e "sadece bu kanıta bakarak cevapla" denir.' },
+    { ids: ['rag-q2','rag-q3'], text: '<strong>4. Kaynaklı Çıktı (Generate):</strong> Model uydurmak yerine önüne koyulan maddeye dayanarak kaynaklı ve güncel cevap üretir!' }
+  ];
+  function setRagStep(idx, btn) {
+    document.querySelectorAll('#ragSvg .diag-box').forEach(el => el.classList.remove('lit'));
+    ragSteps[idx].ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('lit');
+    });
+    document.getElementById('ragTraceText').innerHTML = ragSteps[idx].text;
+    btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Interactive Slide 25: Agent Step Highlighter
+  const agentSteps = [
+    { ids: ['ag-in','ag-brain','ag-mem'], text: '<strong>Adım 1 — Planla:</strong> Kullanıcı hedefi girer → Ajan Beyni hafızaya ve kurallara bakıp plan yapar: <em>"Önce Python aracıyla satis.csv\'yi okuyayım."</em>' },
+    { ids: ['ag-brain','ag-tools'], text: '<strong>Adım 2 — Araç Çağır (Action):</strong> LLM metin yazmakla kalmaz; <code>run_python("df = pd.read_csv(\'satis.csv\')...")</code> aracını gerçekten çalıştırır!' },
+    { ids: ['ag-tools','ag-brain'], text: '<strong>Adım 3 — Hata Yakala &amp; Düzelt (Loop):</strong> Araçtan <code>KeyError: "urun_adi"</code> hatası döner → Ajan paniklemez, sütun adlarını kontrol edip kodu düzeltir ve tekrar çalıştırır!' },
+    { ids: ['ag-brain','ag-out'], text: '<strong>Adım 4 — Teslim Et:</strong> Grafik başarıyla oluşur, Ajan sonucun hedefi karşıladığını doğrular ve kullanıcıya temiz raporu + grafiği teslim eder!' }
+  ];
+  function setAgentStep(idx, btn) {
+    document.querySelectorAll('#agentSvg .diag-box').forEach(el => el.classList.remove('lit'));
+    agentSteps[idx].ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('lit');
+    });
+    document.getElementById('agentTraceText').innerHTML = agentSteps[idx].text;
+    btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Init
+  renderSlide(0);
+</script>
+</body>
+</html>
