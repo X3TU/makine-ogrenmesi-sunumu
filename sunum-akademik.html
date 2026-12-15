@@ -1159,16 +1159,144 @@
     </div>
   </section>
 
-  <!-- ==================== BÖLÜM 3: KONUŞMACI 3 (SLAYT 13-18) ==================== -->
+  <!-- ==================== BÖLÜM 3: NESLİHAN (DERİN ÖĞRENME & LLM) ==================== -->
 
-  <!-- SLIDE 13 -->
-  <section class="slide" data-speaker="3" data-title="Yapay Sinir Ağları (ANN)"
-    data-notes="Klasik ML tablo verilerinde çok iyidir ama iş fotoğraf, ses veya insan diline gelince yetmez. İşte burada insan beynindeki nöronlardan ilham alan Yapay Sinir Ağları (ANN) devreye girer. Bir giriş katmanımız, arada bilgiyi işleyen gizli katmanlarımız ve çıkış katmanımız var. Her bağlantı çizgisinin bir 'ağırlığı' (weight) vardır — modelin öğrendiği bilgi aslında bu sayısal ağırlıklarda saklanır!">
-    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Derin Öğrenmeye Giriş</span></div>
+  <!-- BÖLÜM 3 - SLAYT 1 (KAPAK) -->
+  <section class="slide" data-speaker="3" data-title="Bölüm 3: Derin Öğrenme ve Büyük Dil Modelleri"
+    data-notes="Teşekkürler Yasemin! Şimdi 3. bölümde yapay zekânın derinlerine iniyoruz: Derin Öğrenme ve Büyük Dil Modelleri (LLM). Makineler insan beynini örnek alarak nasıl görür, nasıl öğrenir ve bugün bizimle nasıl sohbet eder, adım adım ve sade örneklerle inceleyelim.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Yapay Zekânın Derinlerine Yolculuk</span></div>
+    <h1>Derin Öğrenme ve<br><span class="hl">Büyük Dil Modelleri</span></h1>
+    <p class="subtitle">Makineler insan beynini örnek alarak nasıl görür, öğrenir ve bizimle sohbet eder?</p>
+    <div class="card card-accent" style="max-width:760px">
+      <div class="badge">Bu Bölümde Neler Var?</div>
+      <div class="flow-row" style="margin:4px 0 0">
+        <div class="flow-node">Derin Öğrenme Nedir?</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">Nöron Benzerliği</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">Bilgisayar Nasıl Görür?</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node highlight">Büyük Dil Modelleri (LLM)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 2 (TEMEL TANIM) -->
+  <section class="slide" data-speaker="3" data-title="Derin Öğrenme (Deep Learning) Nedir?"
+    data-notes="Peki Derin Öğrenme tam olarak nedir? İnsan beynindeki sinir ağlarından ilham alan ve çok katmanlı yapılar kullanarak ham veriden kendi kendine öğrenen yapay zekâ yöntemidir. Üç temel özelliği vardır: Tek tek kural yazmaya gerek kalmadan desenleri kendi keşfeder, veri ve işlem gücü arttıkça başarısı katlanarak büyür ve görüntü tanıma, ses algılama, sohbet botları gibi karmaşık görevlerde kullanılır.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Temel Tanım</span></div>
+    <h2>Derin Öğrenme <span class="hl">(Deep Learning)</span> Nedir?</h2>
+    <div class="card card-accent" style="margin-bottom:18px">
+      <p style="font-size:19px;font-weight:700;color:#1a1510;line-height:1.5">
+        İnsan beynindeki sinir ağlarından ilham alan ve çok katmanlı yapılar kullanarak ham veriden kendi kendine öğrenen yapay zekâ yöntemidir.
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="card card-sm">
+        <div class="badge">Kendi Kendine Keşif</div>
+        <h3>Kural Yazmadan Öğrenme</h3>
+        <p style="font-size:15px">Tek tek kural yazmaya gerek kalmadan desenleri bulur.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="badge">Büyük Veri Gücü</div>
+        <h3>Veriyle Katlanan Başarı</h3>
+        <p style="font-size:15px">Veri ve işlem gücü arttıkça başarısı katlanarak büyür.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="badge">Karmaşık Görevler</div>
+        <h3>Görüntü, Ses ve Dil</h3>
+        <p style="font-size:15px">Görüntü tanıma, ses algılama ve sohbet botlarında kullanılır.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 3 (SİZE BİR SORU) -->
+  <section class="slide" data-speaker="3" data-title="Bugün Sabah Uyandığınızdan Beri Kaç Kez Kullandınız?"
+    data-notes="Size küçük bir soru sormak istiyorum: Bugün sabah uyandığınızdan beri derin öğrenmeyi kaç kez kullandınız? Aslında telefon kilidinizi yüzünüzle açtığınız an derin öğrenme çoktan devreye girdi! Face ID yüz tanıma, TikTok video önerileri, Spotify şarkı listeleri ve Siri sesli asistan hepsi arka planda derin öğrenme kullanıyor.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Size Bir Soru</span></div>
+    <h2>Bugün Sabah Uyandığınızdan Beri <span class="hl">Kaç Kez Kullandınız?</span></h2>
+    <div class="card card-accent" style="text-align:center;padding:34px 28px;margin-top:10px">
+      <p style="font-family:var(--serif);font-size:clamp(22px,2.5vw,30px);font-weight:700;color:#1a1510;line-height:1.38;margin-bottom:18px">
+        “Telefon kilidini yüzünüzle açtığınız an derin öğrenme çoktan devreye girdi.”
+      </p>
+      <p style="font-size:16.5px;color:var(--text-muted)">
+        <strong>Örnekler:</strong> Face ID yüz tanıma, TikTok video önerileri, Spotify şarkı listeleri ve Siri sesli asistan.
+      </p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 4 (KLASİK MAKİNE ÖĞRENMESİ HATIRLATMA) -->
+  <section class="slide" data-speaker="3" data-title="Klasik Makine Öğrenmesi Nasıl Çalışır?"
+    data-notes="Derin öğrenmeyle farkını net görmek için klasik makine öğrenmesini kısaca hatırlayalım. Klasik yöntemde mühendis önce verideki önemli ipuçlarını yani özellikleri tek tek elle seçer ve bilgisayara öğretir. Mesela ev fiyatı tahmini için metrekare, oda sayısı ve semt bilgisini insan belirler. Yani 1. adımda veriyi insan temizler ve etiketler, 2. adımda önemli ipuçlarını uzman seçer, 3. adımda model bu ipuçlarıyla tahmin yapar.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Karşılaştırma Öncesi Hatırlatma</span></div>
+    <h2>Klasik Makine Öğrenmesi <span class="hl">Nasıl Çalışır?</span></h2>
+    <div class="grid-60-40">
+      <div class="card">
+        <div class="badge">İnsan Rehberliğinde Öğrenme</div>
+        <h3>Özellikleri Uzman Belirler</h3>
+        <p style="margin-bottom:12px">Klasik yöntemde mühendis önce verideki önemli ipuçlarını (özellikleri) tek tek elle seçer ve bilgisayara öğretir.</p>
+        <div class="analogy-box" style="margin-top:8px">
+          <strong>Örnek:</strong> Ev fiyatı tahmini için metrekare, oda sayısı ve semt bilgisini insan belirler.
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card card-sm">
+          <p><strong>1. Adım:</strong> Veriyi insan temizler ve etiketler.</p>
+        </div>
+        <div class="card card-sm">
+          <p><strong>2. Adım:</strong> Önemli ipuçlarını uzman seçer.</p>
+        </div>
+        <div class="card card-sm card-accent">
+          <p><strong>3. Adım:</strong> Model bu ipuçlarıyla tahmin yapar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 5 (KLASİK ML VS DERİN ÖĞRENME) -->
+  <section class="slide" data-speaker="3" data-title="Klasik Makine Öğrenmesi vs. Derin Öğrenme"
+    data-notes="Temel fark tam burada başlıyor! Klasik makine öğrenmesinde özellik seçimini ve ipuçlarını insan tanımlar, az veriyle de çalışabilir; örneğin 'Kedi ara' deyip ipuçlarını veririz. Derin öğrenmede ise ipuçlarını model kendi keşfeder, milyonlarca örnekle mükemmelleşir; binlerce kediye bakıp kediyi tanımayı kendi kendine öğrenir.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Temel Fark Nerede Başlıyor?</span></div>
+    <h2>Klasik Makine Öğrenmesi vs. <span class="hl">Derin Öğrenme</span></h2>
+    <div class="grid-2" style="margin-top:10px">
+      <div class="card">
+        <div class="badge">Klasik Yaklaşım</div>
+        <h3>Klasik Makine Öğrenmesi</h3>
+        <ul style="margin-top:10px">
+          <li><strong>Özellik Seçimi:</strong> İpuçlarını insan tanımlar.</li>
+          <li><strong>Veri İhtiyacı:</strong> Az veriyle de çalışabilir.</li>
+          <li><strong>Örnek:</strong> “Kedi ara” deriz.</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <div class="badge">Çok Katmanlı Öğrenme</div>
+        <h3>Derin Öğrenme</h3>
+        <ul style="margin-top:10px">
+          <li><strong>Özellik Seçimi:</strong> İpuçlarını model kendi keşfeder.</li>
+          <li><strong>Veri İhtiyacı:</strong> Milyonlarca örnekle mükemmelleşir.</li>
+          <li><strong>Kedi Örnek:</strong> Binlerce kediye bakıp kendi öğrenir.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 6 (İNSAN NÖRONU VE YAPAY NÖRON — TEK BAŞINA GÖRSEL) -->
+  <section class="slide" data-speaker="3" data-title="İnsan Nöronu ve Yapay Nöron Nasıl Çalışır?"
+    data-notes="Peki bu 'sinir ağı' fikri nereden geliyor? İnsan beynindeki nöronlardan! Görselde biyolojik insan nöronu ile yapay nöronun (perseptron) nasıl birebir örtüştüğünü görüyoruz: Dendritler girdiyi alır, hücre gövdesi sinyalleri önem ağırlıklarıyla toplayıp tartar ve aktivasyondan geçirir, akson ise kararı çıktı olarak sonraki nörona iletir.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Beyinden Bilgisayara İlham</span></div>
+    <div class="card card-sm" style="text-align:center;padding:12px">
+      <img src="noron-benzerligi.jpeg" alt="İnsan Nöronu ve Yapay Nöron Nasıl Çalışır?" style="width:100%;max-height:70vh;object-fit:contain;border-radius:8px;display:block;margin:0 auto" />
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 7 (ORİJİNALDEN: YAPAY SİNİR AĞLARI — TEK NÖRONDAN DERİN AĞA) -->
+  <section class="slide" data-speaker="3" data-title="Yapay Sinir Ağları (ANN): Tek Nörondan Derin Ağa"
+    data-notes="Tek bir yapay nöron tek başına basit bir karar verir ama binlercesini katmanlar halinde birbirine bağladığımızda Yapay Sinir Ağı (ANN) ortaya çıkar! Bir giriş katmanımız, arada bilgiyi işleyen gizli katmanlarımız ve çıkış katmanımız var. Her bağlantı çizgisinin bir 'ağırlığı' (weight) vardır — modelin öğrendiği bilgi aslında bu sayısal ağırlıklarda saklanır. Gizli katman sayısı arttıkça buna Derin Öğrenme diyoruz.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Derin Öğrenme Mimarisi</span></div>
     <h2>Yapay Sinir Ağları <span class="hl">(Neural Networks)</span></h2>
     <div class="grid-60-40">
       <div class="card">
-        <h3>Beyinden İlham Alan Mimari</h3>
+        <h3>Tek Nörondan Çok Katmanlı Ağa</h3>
         <ul>
           <li><strong>Nöronlar:</strong> Gelen sayıları toplar, bir eşik fonksiyonundan geçirip sonraki katmana aktarır.</li>
           <li><strong>Ağırlıklar (Weights):</strong> Hangi bilginin ne kadar önemli olduğunu belirleyen ayar düğmeleri.</li>
@@ -1180,7 +1308,6 @@
       </div>
       <div class="card" style="text-align:center">
         <svg viewBox="0 0 340 230" width="100%">
-          <!-- Connections -->
           <g stroke="rgba(110,44,75,0.28)" stroke-width="1.5">
             <line x1="55" y1="55" x2="145" y2="40"/><line x1="55" y1="55" x2="145" y2="95"/><line x1="55" y1="55" x2="145" y2="150"/><line x1="55" y1="55" x2="145" y2="195"/>
             <line x1="55" y1="115" x2="145" y2="40"/><line x1="55" y1="115" x2="145" y2="95"/><line x1="55" y1="115" x2="145" y2="150"/><line x1="55" y1="115" x2="145" y2="195"/>
@@ -1189,7 +1316,6 @@
             <line x1="145" y1="40" x2="235" y2="155"/><line x1="145" y1="95" x2="235" y2="155"/><line x1="145" y1="150" x2="235" y2="155"/><line x1="145" y1="195" x2="235" y2="155"/>
             <line x1="235" y1="75" x2="300" y2="115"/><line x1="235" y1="155" x2="300" y2="115"/>
           </g>
-          <!-- Nodes -->
           <circle cx="55" cy="55" r="11" fill="#1e3a5f"/><circle cx="55" cy="115" r="11" fill="#1e3a5f"/><circle cx="55" cy="175" r="11" fill="#1e3a5f"/>
           <circle cx="145" cy="40" r="11" fill="#6e2c4b"/><circle cx="145" cy="95" r="11" fill="#6e2c4b"/><circle cx="145" cy="150" r="11" fill="#6e2c4b"/><circle cx="145" cy="195" r="11" fill="#6e2c4b"/>
           <circle cx="235" cy="75" r="11" fill="#6e2c4b"/><circle cx="235" cy="155" r="11" fill="#6e2c4b"/>
@@ -1202,7 +1328,7 @@
     </div>
   </section>
 
-  <!-- SLIDE 14 -->
+  <!-- BÖLÜM 3 - SLAYT 8 (ORİJİNALDEN: SİNİR AĞI NASIL ÖĞRENİR? BACKPROPAGATION) -->
   <section class="slide" data-speaker="3" data-title="Sinir Ağı Nasıl Öğrenir? (Backpropagation)"
     data-notes="Peki bu milyonlarca ağırlık kendi kendine nasıl doğru değerini buluyor? Mantığı şaşırtıcı derecede sade bir döngüdür: 1) Ağ bir tahmin yapar (başta tamamen rastgele ve yanlış). 2) Gerçek cevapla arasındaki hatayı (Loss) ölçer. 3) Geriye dönüp 'hangi ağırlık bu hataya ne kadar sebep olduysa onu biraz düzelt' der (Backpropagation). Bu döngü milyonlarca kez tekrarlandığında ağ ustalaşır.">
     <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Öğrenme Mekanizması</span></div>
@@ -1235,81 +1361,157 @@
     </div>
   </section>
 
-  <!-- SLIDE 15 -->
-  <section class="slide" data-speaker="3" data-title="Derin Öğrenme ve Bilgisayarlı Görü (CNN)"
-    data-notes="Derin Öğrenme'nin ilk büyük zaferi görüntülerde oldu. Bilgisayar bir fotoğrafı bizim gibi görmez; sadece 0-255 arası sayılardan oluşan bir piksel matrisi görür. Evrişimli Sinir Ağları (CNN) katman katman çalışır: İlk katman çizgileri ve kenarları bulur, orta katman göz-kulak gibi parçaları, son katman ise 'bu bir kedi' veya 'bu röntgende tümör var' sonucuna ulaşır.">
-    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Bilgisayarlı Görü (Computer Vision)</span></div>
-    <h2>Bilgisayar Bir Fotoğrafı <span class="hl">Nasıl Görür?</span></h2>
-    <p class="subtitle">Derin katmanlar ham pikselleri adım adım anlamlı kavramlara dönüştürür (CNN mimarisi).</p>
-    <div class="card" style="margin-bottom:18px">
-      <div class="flow-row" style="justify-content:space-between">
-        <div class="flow-node">Ham Pikseller<br><span style="font-size:12px;color:var(--text-muted)">[255, 128, 12...]</span></div>
-        <span class="flow-arrow">→</span>
-        <div class="flow-node">1. Katman<br><span style="font-size:12px;color:var(--text-muted)">Kenarlar &amp; Çizgiler</span></div>
-        <span class="flow-arrow">→</span>
-        <div class="flow-node">2. Katman<br><span style="font-size:12px;color:var(--text-muted)">Dokular &amp; Parçalar</span></div>
-        <span class="flow-arrow">→</span>
-        <div class="flow-node">3. Katman<br><span style="font-size:12px;color:var(--text-muted)">Yüz / Tekerlek / Organ</span></div>
-        <span class="flow-arrow">→</span>
-        <div class="flow-node highlight">Karar<br><span style="font-size:12px">"Yaya Geçidi %98"</span></div>
+  <!-- BÖLÜM 3 - SLAYT 7 (KEDİ FOTOĞRAFI - 1. AŞAMA) -->
+  <section class="slide" data-speaker="3" data-title="Aşama 1: Bir Fotoğrafı Bilgisayar Nasıl Görür?"
+    data-notes="Şimdi bunu somut bir kedi fotoğrafı üzerinden 4 aşamada görelim! Biz bu fotoğrafa baktığımızda hemen 'Turuncu bir kedi, aşçı şapkası takmış' deriz. Ama bilgisayar için görüntünün ilk hali anlamlı bir nesne değil, işlenmeyi bekleyen ham bir sayı ve piksel tablosudur. Peki sizce bu fotoğrafın içinde kaç tane renk değeri vardır?">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Kedi Fotoğrafı • 1. Aşama</span></div>
+    <h2>Bir Fotoğrafı Bilgisayar <span class="hl">Nasıl Görür?</span></h2>
+    <div class="grid-60-40">
+      <div class="card card-sm" style="text-align:center;padding:10px">
+        <img src="Ekran Resmi 2026-12-14 21.46.37.png" alt="Piksel ızgaralı kedi fotoğrafı" style="width:100%;max-height:300px;object-fit:contain;border-radius:6px;display:block;margin:0 auto" />
       </div>
-    </div>
-    <div class="grid-3">
-      <div class="card card-sm"><h3>Tıbbi Görüntüleme</h3><p style="font-size:15px">MR ve röntgenlerde doktorlara erken teşhis desteği.</p></div>
-      <div class="card card-sm"><h3>Otonom Sürüş</h3><p style="font-size:15px">Şerit, tabela, yaya ve diğer araçların anlık tespiti.</p></div>
-      <div class="card card-sm"><h3>Kalite Kontrol</h3><p style="font-size:15px">Fabrika bantlarında milimetrik üretim hatası yakalama.</p></div>
-    </div>
-  </section>
-
-  <!-- SLIDE 16 -->
-  <section class="slide" data-speaker="3" data-title="Doğal Dil İşleme (NLP) ve Transformer"
-    data-notes="Peki insan dili? Bilgisayar harfleri doğrudan anlamaz. Önce cümleyi 'Token' dediğimiz parçalara böler, sonra her parçayı anlamını taşıyan sayı listelerine (Embedding / Vektör) çevirir — örneğin 'kral' ile 'kraliçe' vektör uzayında birbirine yakındır. 2017'de gelen Transformer mimarisi ve 'Attention (Dikkat)' mekanizması, modelin bir cümledeki kelimelerin birbirleriyle olan ilişkisini aynı anda görmesini sağladı ve her şeyi değiştirdi.">
-    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Doğal Dil İşleme (NLP)</span></div>
-    <h2>Dili Anlamak ve <span class="hl">Transformer Devrimi (2017)</span></h2>
-    <div class="grid-2">
-      <div class="card">
-        <div class="badge">Metinden Sayıya</div>
-        <h3>Token &amp; Embedding (Vektör)</h3>
-        <p style="margin-bottom:10px">Bilgisayar metni kelimelere/hecelere (<strong>Token</strong>) böler ve her birini anlamını koruyan sayı koordinatlarına (<strong>Embedding</strong>) dönüştürür.</p>
-        <div class="flow-row">
-          <div class="flow-node">"Veri Bilimi"</div>
-          <span class="flow-arrow">→</span>
-          <div class="flow-node">[Veri] [Bilim] [i]</div>
-          <span class="flow-arrow">→</span>
-          <div class="flow-node highlight">[0.82, -0.14, 0.59...]</div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card card-sm">
+          <div class="badge">İnsan İçin</div>
+          <p>“Turuncu bir kedi, aşçı şapkası takmış.”</p>
         </div>
-        <p style="font-size:14.5px;color:var(--text-muted)">Anlamca yakın kelimeler (örn. <em>doktor</em> ve <em>hastane</em>) matematiksel uzayda birbirine yakın durur. <em>(Bölüm 4'te RAG'ın temeli!)</em></p>
-      </div>
-      <div class="card card-accent">
-        <div class="badge">2017 Kırılma Noktası</div>
-        <h3>Attention (Dikkat) Mekanizması</h3>
-        <p style="margin-bottom:10px">Eski modeller cümleyi tek tek okuyup başını unutuyordu. <strong>Transformer</strong>, cümledeki tüm kelimelere paralel bakar ve hangisinin hangisiyle ilişkili olduğunu anlar:</p>
-        <div class="analogy-box" style="margin-top:8px">
-          <em>"Kedi masanın üstündeki bardağa vurdu, çünkü <strong>o</strong> çok yaramazdı."</em><br>
-          → Attention, <strong>"o"</strong> kelimesinin bardağa değil <strong>kediye</strong> ait olduğunu çözer.
+        <div class="card card-sm card-accent">
+          <div class="badge">Bilgisayar İçin</div>
+          <p>“Görüntünün ilk hali anlamlı bir nesne değil, işlenmeyi bekleyen ham bir sayı ve piksel tablosudur.”</p>
         </div>
       </div>
     </div>
+    <div class="analogy-box" style="text-align:center">
+      <strong>Soru:</strong> Sizce bu fotoğrafın içinde kaç tane renk değeri var?
+    </div>
   </section>
 
-  <!-- SLIDE 17 -->
-  <section class="slide" data-speaker="3" data-title="Üretken Yapay Zeka ve LLM'ler"
-    data-notes="Transformer mimarisini devasa internet metinleri ve dev GPU kümeleriyle büyütünce ortaya Büyük Dil Modelleri (LLM) çıktı: ChatGPT, Claude, Gemini. Burada çok büyük bir sıçrama oldu: Artık sadece sınıflandırma veya sayı tahmini yapmıyoruz, sıfırdan metin, kod, görsel ÜRETİYORUZ. Ama perde arkasında LLM'in yaptığı temel iş 'otoregresif' olarak bir sonraki en olası token'ı kelime kelime tahmin etmektir.">
-    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Üretken Yapay Zeka (GenAI)</span></div>
-    <h2>Büyük Dil Modelleri <span class="hl">(LLM) Nasıl Çalışır?</span></h2>
-    <p class="subtitle">Tahmin etmekten <strong>üretmeye</strong> geçiş — ama temel mekanizma şaşırtıcı derecede nettir: <em>Bir sonraki token tahmini.</em></p>
-    <div class="card card-accent" style="margin-bottom:18px">
-      <div class="badge">Otoregresif (Kelime Kelime) Üretim</div>
-      <div class="flow-row" style="font-size:17px">
-        <div class="flow-node">"Veri bilimi geleceğin"</div>
-        <span class="flow-arrow">→</span>
-        <div class="flow-node highlight">en (%64)</div>
-        <span class="flow-arrow">→</span>
-        <div class="flow-node highlight">önemli (%52)</div>
-        <span class="flow-arrow">→</span>
-        <div class="flow-node highlight">mesleğidir. (%71)</div>
+  <!-- BÖLÜM 3 - SLAYT 8 (KEDİ FOTOĞRAFI - 2. AŞAMA) -->
+  <section class="slide" data-speaker="3" data-title="Aşama 2: Kenarlar ve Basit Örüntüler"
+    data-notes="İkinci aşamada bilgisayar artık kenarları ve basit örüntüleri aramaya başlar. Kulak, bıyık ve şapka gibi hatların iskeletini çıkartmak için piksel değerlerindeki ani değişimleri tarar. Bunu CNN yani Evrişimli Sinir Ağı dediğimiz yapılardaki küçük filtrelerle yapar. (Not: Ekrandaki kenar haritası konuyu anlatmak için örnek amaçlıdır.)">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Kedi Fotoğrafı • 2. Aşama</span></div>
+    <h2>Aşama 2: <span class="hl">Kenarlar ve Basit Örüntüler</span></h2>
+    <div class="grid-60-40">
+      <div class="card card-sm" style="text-align:center;padding:10px;background:#1a1510">
+        <img src="Ekran Resmi 2026-12-14 21.48.02.png" alt="Kedi fotoğrafı kenar haritası" style="width:100%;max-height:300px;object-fit:contain;border-radius:6px;display:block;margin:0 auto" />
       </div>
-      <p style="font-size:15px;margin-top:8px">Model her yeni kelimeyi üretirken tüm önceki bağlamı tekrar hesaba katar. Milyarlarca parametre ve trilyonlarca kelimeyle eğitilince ortaya akıl yürütme, kodlama ve özetleme yeteneği çıkar.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card card-sm">
+          <div class="badge">Ne Aranıyor?</div>
+          <p>Kulak, bıyık ve şapka gibi hatların iskeletini çıkartmak için piksel değerlerindeki ani değişimleri arıyor.</p>
+        </div>
+        <div class="card card-sm card-accent">
+          <div class="badge">Nasıl?</div>
+          <p>CNN (evrişimli sinir ağı) gibi ağlarda filtreler küçük görüntü bölgelerine bakar ve kenarları yakalar.</p>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:13.5px;color:var(--text-muted);margin-top:12px">
+      Not: Bu kenar haritası örnek amaçlıdır; modelin gerçek iç aktivasyon haritası değildir.
+    </p>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 9 (KEDİ FOTOĞRAFI - 3. AŞAMA) -->
+  <section class="slide" data-speaker="3" data-title="Aşama 3: Parçaları Birleştirmek"
+    data-notes="Üçüncü aşamada basitten karmaşığa geçiyoruz. Az önce bulunan basit çizgiler birleşerek kulak, bıyık, şapka gibi anlamlı nesne parçalarına dönüşür. Ağ, hangi örüntülerin gerçekten işe yaradığını eğitim sırasında 'ağırlık' dediğimiz önem katsayılarıyla kendi öğrenir.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Kedi Fotoğrafı • 3. Aşama</span></div>
+    <h2>Aşama 3: <span class="hl">Parçaları Birleştirmek</span></h2>
+    <div class="grid-60-40">
+      <div class="card card-sm" style="text-align:center;padding:10px">
+        <img src="Ekran Resmi 2026-12-14 21.48.23.png" alt="Kedi parçalarının tespiti" style="width:100%;max-height:300px;object-fit:contain;border-radius:6px;display:block;margin:0 auto" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card card-sm">
+          <div class="badge">Basitten Karmaşığa</div>
+          <p>Basit çizgiler birleşerek kulak, bıyık, şapka gibi anlamlı nesne parçalarına dönüşür.</p>
+        </div>
+        <div class="card card-sm card-accent">
+          <div class="badge">Öğrenilmiş Özellikler</div>
+          <p>Ağ, hangi örüntülerin işe yaradığını eğitim sırasında ağırlıklarla kendi öğrenir.</p>
+        </div>
+      </div>
+    </div>
+    <div class="analogy-box" style="text-align:center">
+      <strong>Ağırlık:</strong> Modelin bir ipucuna veya özelliğe verdiği önem katsayısıdır.
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 12 (KEDİ FOTOĞRAFI - 4. AŞAMA SONUÇ) -->
+  <section class="slide" data-speaker="3" data-title="Aşama 4: Olasılık Hesabı ve Final Karar"
+    data-notes="Ve son aşama! Tüm katmanlardan gelen 'sivri kulak + bıyık + kürk dokusu' sinyalleri birleşir ve model bir olasılık hesabı yapar: %98 Kedi, %1.5 Tilki veya Köpek, %0.5 Diğer Nesneler diyerek en yüksek olasılıklı etiketi seçer.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Kedi Fotoğrafı • 4. Aşama (Sonuç)</span></div>
+    <h2>Aşama 4: <span class="hl">Olasılık Hesabı ve Final Karar</span></h2>
+    <div class="card card-accent" style="margin-bottom:14px;padding:13px 18px">
+      <p style="font-weight:700;color:#1a1510">Tüm katmanlardan gelen “sivri kulak + bıyık + kürk dokusu” sinyalleri birleşir ve model en yüksek olasılıklı etiketi seçer:</p>
+    </div>
+    <div class="grid-60-40">
+      <div class="card card-sm" style="text-align:center;padding:10px">
+        <img src="kedi-asama4.png" alt="Kedi %98 final tahmin görseli" style="width:100%;max-height:270px;object-fit:contain;border-radius:6px;display:block;margin:0 auto" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card card-sm card-accent">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-weight:700">
+            <span>Kedi (Cat)</span>
+            <span style="color:var(--s3)">%98</span>
+          </div>
+          <div style="height:10px;background:#e5dac8;border-radius:999px;overflow:hidden">
+            <div style="width:98%;height:100%;background:var(--s3);border-radius:999px"></div>
+          </div>
+        </div>
+        <div class="card card-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-weight:700">
+            <span>Tilki / Köpek</span>
+            <span style="color:var(--text-muted)">%1.5</span>
+          </div>
+          <div style="height:10px;background:#e5dac8;border-radius:999px;overflow:hidden">
+            <div style="width:4%;height:100%;background:#1e3a5f;border-radius:999px"></div>
+          </div>
+        </div>
+        <div class="card card-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-weight:700">
+            <span>Diğer Nesneler</span>
+            <span style="color:var(--text-muted)">%0.5</span>
+          </div>
+          <div style="height:10px;background:#e5dac8;border-radius:999px;overflow:hidden">
+            <div style="width:2%;height:100%;background:#7c7060;border-radius:999px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 13 (BÜYÜK DİL MODELLERİ GİRİŞ) -->
+  <section class="slide" data-speaker="3" data-title="Büyük Dil Modelleri (LLM): Dilimizi Nasıl Anlıyor?"
+    data-notes="Görüntüyü nasıl anladığını gördük. Peki yapay zekâ bizim dilimizi nasıl anlıyor ve bizimle nasıl sohbet edebiliyor? İşte burada Büyük Dil Modelleri (LLM) devreye giriyor. Modern büyük dil modellerinde yaklaşık 1.8 Trilyon civarında bağlantı yani parametre bulunuyor. Bunlar internetteki milyarlarca kitap, makale ve konuşmayla eğitilen devasa sinir ağlarıdır.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3.2</span> <span>Büyük Dil Modelleri (LLM)</span></div>
+    <h2>Peki Yapay Zekâ <span class="hl">Dilimizi Nasıl Anlıyor?</span></h2>
+    <div class="card card-accent" style="text-align:center;padding:38px 26px;margin-top:12px">
+      <div style="font-family:var(--serif);font-size:clamp(46px,6vw,74px);font-weight:800;color:var(--s3);line-height:1.1;margin-bottom:14px">
+        1.8 Trilyon
+      </div>
+      <h3 style="font-size:21px;margin-bottom:10px">Modern büyük dil modellerindeki bağlantı (parametre) sayısı</h3>
+      <p style="font-size:16.5px;color:var(--text-muted);max-width:680px;margin:0 auto">
+        İnternetteki milyarlarca kitap, makale ve konuşmayla eğitilen devasa sinir ağları
+      </p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 14 (ORİJİNALDEN: METİNDEN SAYIYA — TOKEN & EMBEDDING VEKTÖRÜ) -->
+  <section class="slide" data-speaker="3" data-title="Metinden Sayıya: Token, Embedding (Vektör) ve Üretken AI"
+    data-notes="Bilgisayar harfleri doğrudan anlamaz; önce cümleyi 'Token' dediğimiz parçalara böler, sonra her parçayı anlamını taşıyan sayı listelerine yani 'Embedding (Vektör)' haline çevirir. Örneğin 'doktor' ile 'hastane' matematiksel uzayda birbirine çok yakın durur — bunu özellikle aklınızda tutun çünkü Ertu 4. bölümde RAG anlatırken tam olarak bu vektör mantığını kullanacak! Bu sayede tek bir LLM modeli sadece tahmin değil; çeviri, özetleme, kod yazma ve sohbet gibi işleri doğal dil komutuyla (prompt) üretebilir.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3.2</span> <span>Doğal Dil İşleme (NLP) &amp; Vektör Uzayı</span></div>
+    <h2>Metinden Sayıya: <span class="hl">Token &amp; Embedding (Vektör)</span></h2>
+    <div class="card card-accent" style="margin-bottom:16px">
+      <div class="badge">Bilgisayar Kelimeleri Nasıl Temsil Eder?</div>
+      <p style="margin-bottom:10px">Bilgisayar metni kelimelere/hecelere (<strong>Token</strong>) böler ve her birini anlamını koruyan sayı koordinatlarına (<strong>Embedding</strong>) dönüştürür.</p>
+      <div class="flow-row">
+        <div class="flow-node">"Veri Bilimi"</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">[Veri] [Bilim] [i]</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node highlight">[0.82, -0.14, 0.59...]</div>
+      </div>
+      <p style="font-size:14.5px;color:var(--text-muted);margin-top:6px">Anlamca yakın kelimeler (örn. <em>doktor</em> ve <em>hastane</em>) matematiksel uzayda birbirine yakın durur. <em>(Bölüm 4'te RAG'ın temeli!)</em></p>
     </div>
     <div class="grid-3">
       <div class="card card-sm"><h3>Çok Amaçlılık</h3><p style="font-size:15px">Tek model; çeviri, özet, kod yazma, sohbet ve analiz yapabilir.</p></div>
@@ -1318,9 +1520,64 @@
     </div>
   </section>
 
-  <!-- SLIDE 18 -->
+  <!-- BÖLÜM 3 - SLAYT 15 (CHATGPT VE GEMİNİ'NİN ARKA PLANI) -->
+  <section class="slide" data-speaker="3" data-title="ChatGPT ve Gemini'nin Arka Planı: Nasıl Çalışır?"
+    data-notes="ChatGPT ve Gemini gibi modellerin arka planında 3 temel adım var: 1) Tokenlaştırma: Cümleler 'ki-tap-lık' gibi parçalara bölünür ve her parça bir sayı kodu alır. 2) Dikkat Mekanizması (Attention): Kelimelerin bağlamını anlar. Örneğin sağdaki canlı örneğe bakalım: 'Bankaya gidip hesabıma para yatırdım' ile 'Parktaki ahşap banka oturup dinlendim' cümlelerinde aynı 'bank' kelimesine etrafındaki 'para' ve 'park' kelimelerine bakarak farklı anlam yükler. 3) Olasılıkla Kelime Üretme: Önceki kelimelere bakarak en mantıklı sıradaki kelimeyi tek tek tahmin eder.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3.2</span> <span>ChatGPT ve Gemini'nin Arka Planı</span></div>
+    <h2>Kelime Parçalarından Anlamlı Cümlelere: <span class="hl">Nasıl Çalışır?</span></h2>
+    <div class="grid-2" style="align-items:stretch">
+      <div style="display:flex;flex-direction:column;gap:11px">
+        <div class="card card-sm">
+          <div class="badge">1. Tokenlaştırma (Parçalama)</div>
+          <p style="font-size:14.8px">Cümleler “ki-tap-lık” gibi hece parçalarına bölünür ve her parça bir sayı kodu alır.</p>
+        </div>
+        <div class="card card-sm">
+          <div class="badge">2. Dikkat Mekanizması (Attention)</div>
+          <p style="font-size:14.8px">“Yüz” kelimesinin sayı mı, insan yüzü mü, yoksa yüzmek mi olduğunu cümleden anlar.</p>
+        </div>
+        <div class="card card-sm card-accent">
+          <div class="badge">3. Olasılıkla Kelime Üretme</div>
+          <p style="font-size:14.8px">Önceki kelimelere bakarak en mantıklı sıradaki kelimeyi tek tek tahmin eder.</p>
+        </div>
+      </div>
+      <div class="card" style="background:#1f1913;color:#faf6ee;border-color:#3a2f25;display:flex;flex-direction:column;justify-content:center;gap:16px">
+        <div class="badge" style="background:rgba(250,246,238,0.12);color:#f3c6a5;border-color:rgba(243,198,165,0.35);align-self:flex-start">
+          CANLI ÖRNEK: DİKKAT MEKANİZMASI
+        </div>
+        <div style="font-family:var(--serif);font-size:19px;line-height:1.55;color:#faf6ee">
+          <p style="color:#faf6ee;font-weight:700;margin-bottom:10px">“Bankaya gidip hesabıma para yatırdım.”</p>
+          <p style="color:#faf6ee;font-weight:700">“Parktaki ahşap banka oturup dinlendim.”</p>
+        </div>
+        <div style="background:rgba(250,246,238,0.08);border-left:3px solid #e08d63;padding:12px 14px;border-radius:6px">
+          <p style="color:#e6dcd0;font-size:14.8px">
+            Yapay zekâ her iki cümledeki <strong>“bank”</strong> kelimesine farklı anlam yükler; çünkü etrafındaki <strong>“para”</strong> ve <strong>“park”</strong> kelimelerine dikkat eder.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 16 (MİNİ TAHMİN OYUNU) -->
+  <section class="slide" data-speaker="3" data-title="Sıra Sizde: Mini Tahmin Oyunu"
+    data-notes="Şimdi küçük bir tahmin oyunu yapalım! Ekrandaki cümleyi bir dil modeline verdiğimizi düşünün: 'Bugün hava çok güzel, sahile gidip ...' Sizce bir dil modeli bu boşluğa en yüksek olasılıkla hangi kelimeyi getirir? Yüzeceğim mi, yürüyeceğim mi, oturacağım mı? İşte LLM'ler bütün cümleleri bu olasılık mantığıyla tek tek üretiyor. Peki bu dev modeller her konuda tek başına yeterli mi? Son slaydımızda sınırlarına bakalım.">
+    <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Sıra Sizde • Mini Tahmin Oyunu</span></div>
+    <div class="card" style="background:#1f1913;color:#faf6ee;border-color:#3a2f25;text-align:center;padding:48px 28px;margin:8px 0">
+      <div class="badge" style="background:rgba(250,246,238,0.12);color:#f3c6a5;border-color:rgba(243,198,165,0.35)">
+        SIRA SİZDE • MİNİ TAHMİN OYUNU
+      </div>
+      <h2 style="color:#faf6ee;border-bottom:none;padding-bottom:0;margin:10px 0 16px;font-size:clamp(26px,3.2vw,40px)">
+        “Bugün hava çok güzel, sahile gidip ...”
+      </h2>
+      <p style="color:#d9cfc2;font-size:17.5px;max-width:720px;margin:0 auto">
+        Sizce bir dil modeli bu boşluğa en yüksek olasılıkla hangi kelimeyi getirir?<br>
+        <strong>(Yüzeceğim? Yürüyeceğim? Oturacağım?)</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3 - SLAYT 17 (ORİJİNALDEN: LLM'LERİN 4 BÜYÜK SINIRI & ERTU'YA PAS) -->
   <section class="slide" data-speaker="3" data-title="LLM'lerin 4 Büyük Sınırı (Pas Slaytı)"
-    data-notes="LLM'ler inanılmaz ama kusursuz değil! Gerçek bir şirket veya ürün kurmaya kalktığınızda 4 dev duvarla karşılaşırsınız: 1) Eğitim tarihinden sonrasını ve sizin özel belgelerinizi bilmezler. 2) Bilmedikleri yerde kendinden emin şekilde uydururlar (Halüsinasyon). 3) Tek başlarına bilgisayarda işlem/aksiyon alamazlar, sadece metin yazarlar. 4) Basit bir 'evet/hayır' kararında bile dev bir dil modelini çalıştırmak yavaş ve pahalıdır. Peki bugün 2026'da mühendisler bu 4 duvarı nasıl aşıyor? Sözü büyük final için 4. arkadaşımıza bırakıyorum!">
+    data-notes="LLM'ler inanılmaz ama kusursuz değil! Gerçek bir şirket veya ürün kurmaya kalktığınızda 4 dev duvarla karşılaşırsınız: 1) Eğitim tarihinden sonrasını ve sizin özel belgelerinizi bilmezler. 2) Bilmedikleri yerde kendinden emin şekilde uydururlar (Halüsinasyon). 3) Tek başlarına bilgisayarda işlem/aksiyon alamazlar, sadece metin yazarlar. 4) Basit bir 'evet/hayır' kararında bile dev bir dil modelini çalıştırmak yavaş ve pahalıdır. Peki bugün 2026'da mühendisler bu 4 duvarı nasıl aşıyor? Dinlediğiniz için teşekkürler, sözü büyük final için Ertu'ya bırakıyorum!">
     <div class="eyebrow"><span class="pill">Neslihan • Bölüm 3</span> <span>Sınırlar ve Kritik Geçiş</span></div>
     <h2>Peki LLM Tek Başına Yeterli mi? <span class="hl">4 Büyük Duvar</span></h2>
     <p class="subtitle">Bir LLM'i olduğu gibi gerçek hayat ürününe koyduğunuzda hemen şu 4 sorunla karşılaşırsınız:</p>
@@ -1348,7 +1605,7 @@
     </div>
     <div class="handoff-box">
       <span>🚀 <strong>Ertu'ya (Final) Pas:</strong></span>
-      <span>"İşte bu 4 duvarı aşmak için 2026'da artık sadece <em>model</em> değil, <strong>AI Sistemleri</strong> kuruyoruz!"</span>
+      <span>"Teşekkürler! İşte bu 4 duvarı aşmak için 2026'da artık sadece <em>model</em> değil, <strong>Modern AI Sistemleri</strong> kuruyoruz!"</span>
     </div>
   </section>
 
